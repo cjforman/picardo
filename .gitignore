@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.stl
+*.gcode
+*.3mf
+notes/recordings/*.wav
