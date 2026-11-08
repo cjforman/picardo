@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test print 1: DigitalSynth</title>
+<meta name="description" content="Cup mouthpieces and a pinched side tube for the DigitalSynth, with predictions made before printing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  /* layout: one reading column of specimen rows, findings first, a dB scale on every row */
+  --bg:#f3f5f4; --panel:#ffffff; --ink:#18232a; --muted:#56656d; --rule:#d5dcdc;
+  --accent:#2f6f73; --brass:#a8742a; --m:#2e7d4f; --s:#2f5f9e; --x:#b0661b; --track:#e3e8e8;
+  --display:"Familjen Grotesk",system-ui,sans-serif; --body:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11181c; --panel:#18222a; --ink:#e4ecee; --muted:#9aaab2; --rule:#2a3740;
+  --accent:#6fb6b8; --brass:#d9a556; --m:#5fbf86; --s:#7aa6e6; --x:#e59a52; --track:#25323b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11181c; --panel:#18222a; --ink:#e4ecee; --muted:#9aaab2; --rule:#2a3740;
+  --accent:#6fb6b8; --brass:#d9a556; --m:#5fbf86; --s:#7aa6e6; --x:#e59a52; --track:#25323b; color-scheme:dark}
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.55}
+.wrap{max-width:860px; margin:0 auto; padding-block:32px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex; flex-direction:column; gap:40px}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; margin:0}
+h1{font-size:2.3rem; letter-spacing:-0.01em; line-height:1.1}
+h2{font-size:1.35rem}
+h3{font-size:1.06rem; line-height:1.3}
+.intro{display:flex; flex-direction:column; gap:12px; max-width:65ch}
+.intro p{margin:0; color:var(--muted)}
+.eyebrow{font-family:var(--mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+.legend{display:flex; flex-wrap:wrap; gap:14px; font-size:.9rem; color:var(--muted)}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.chip{display:inline-grid; place-items:center; width:1.6em; height:1.6em; border-radius:4px; font-family:var(--mono);
+  font-size:.78rem; font-weight:700; color:var(--panel)}
+.chip.m{background:var(--m)} .chip.s{background:var(--s)} .chip.x{background:var(--x)}
+.gradenote{font-family:var(--mono); font-size:.72rem; color:var(--muted); margin-left:6px}
+.findings{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px 22px;
+  border-top:2px solid var(--ink); padding-top:18px}
+.finding{min-width:0}
+.finding b{font-family:var(--display); display:block; margin-bottom:2px}
+.finding p{margin:0; font-size:.93rem; color:var(--muted)}
+section.group{display:flex; flex-direction:column; gap:14px}
+.group > p{margin:0; color:var(--muted)}
+.item{background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:16px 18px;
+  display:flex; flex-direction:column; gap:10px; min-width:0}
+.item-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
+.item-head h3{min-width:0}
+.grades{display:flex; align-items:center; gap:4px; flex-shrink:0}
+.player{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px}
+audio{width:min(100%,360px); height:36px}
+.level{display:flex; align-items:center; gap:8px; flex:1 1 180px; min-width:0}
+.track{flex:1; height:6px; background:var(--track); border-radius:3px; overflow:hidden; position:relative}
+.fill{height:100%; background:var(--brass)}
+.db{font-family:var(--mono); font-size:.85rem; font-variant-numeric:tabular-nums; white-space:nowrap}
+.db small{color:var(--muted); font-size:.72rem}
+.note{margin:0; max-width:70ch}
+.levels{margin:0; font-family:var(--mono); font-size:.78rem; color:var(--accent)}
+.meta{margin:0; font-family:var(--mono); font-size:.72rem; color:var(--muted)}
+.scale-note{font-family:var(--mono); font-size:.75rem; color:var(--muted); margin:0}
+footer{color:var(--muted); font-size:.85rem; border-top:1px solid var(--rule); padding-top:14px}
+footer p{margin:0 0 6px}
+audio:focus-visible,a:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+.site-nav{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; border-bottom:1px solid var(--rule);
+  padding-bottom:12px}
+.site-nav .brand{font-family:var(--display); font-weight:700; font-size:1.05rem; color:var(--ink);
+  text-decoration:none; margin-right:auto}
+.site-nav a{color:var(--muted); text-decoration:none; font-family:var(--display); font-size:.95rem}
+.site-nav a[aria-current="page"]{color:var(--accent); text-decoration:underline; text-underline-offset:4px}
+.site-nav a:hover{color:var(--ink)}
+a{color:var(--accent)}
+figure{margin:0; display:flex; flex-direction:column; gap:8px}
+figure img{width:100%; height:auto; border-radius:6px; border:1px solid var(--rule); background:#fff}
+figcaption{font-size:.88rem; color:var(--muted)}
+.prose{display:flex; flex-direction:column; gap:12px; max-width:70ch}
+.prose p, .prose ul{margin:0}
+.prose li{margin-bottom:4px}
+.table-wrap{overflow-x:auto; border:1px solid var(--rule); border-radius:6px; background:var(--panel)}
+table{border-collapse:collapse; width:100%; font-size:.9rem}
+th,td{padding:7px 10px; text-align:left; border-bottom:1px solid var(--rule); white-space:nowrap}
+th{font-family:var(--display); font-weight:600; background:var(--track)}
+td.num, th.num{text-align:right; font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:.84rem}
+tr:last-child td{border-bottom:none}
+.status{display:inline-block; font-family:var(--mono); font-size:.75rem; padding:2px 8px; border-radius:4px;
+  background:var(--track); color:var(--ink)}
+.timeline{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px}
+.timeline li{display:grid; grid-template-columns:7.5em 1fr; gap:12px}
+.timeline .when{font-family:var(--mono); font-size:.8rem; color:var(--muted); padding-top:3px}
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+.card{background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:14px 16px;
+  display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--ink)}
+.card:hover{border-color:var(--accent)}
+.card b{font-family:var(--display)}
+.card span{color:var(--muted); font-size:.92rem}
+@media (max-width:520px){.timeline li{grid-template-columns:1fr; gap:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site-nav" aria-label="Site"><a class="brand" href="index.html">DigitalSynth</a><a href="index.html">Home</a><a href="sound-lab.html">Sound Lab</a><a href="validation.html">Validation</a><a href="test-print-1.html" aria-current="page">Test print 1</a></nav>
+
+<header class="intro">
+  <span class="eyebrow">Predictions written 1 November 2026, before printing</span>
+  <h1>Test print 1</h1>
+  <p>Two new mechanisms, tested on the printed v3 body before anything is designed around them: the player's lips
+  on a printed cup mouthpiece, and a closed side tube on a voice section whose length the player sets by pinching
+  it. Both use the v3 joint, so they printed on one plate.</p>
+  <p><span class="status">status</span> Printed 2 November. The parts do not fit well yet: the side port's socket
+  came out undersize and its lower edge malformed, and the main joints are tight. They are being reworked before
+  the recordings that will score these predictions.</p>
+</header>
+<figure><img src="img/testprint_1_cut.png" alt="Cut-away view of the plate: two cup mouthpieces with throat and conical backbore, section D with its side port, and the plug" width="1600" height="900">
+<figcaption>Cut views from the part model: the small and wide cups (cup, throat, backbore, socket), section D with
+its side port, and the plug that turns it back into a plain section.</figcaption></figure>
+<section class="group"><h2>Cup mouthpieces: a cylindrical cornett in D</h2>
+<div class="prose"><p>With the lips closing the top, the body plays as a closed-open cylinder: odd modes, a first
+register about a seventh below the whistle's note, finger holes working as on a cornett. Impedance peaks
+the lips can lock to, D fingering, cup on section A and body:</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th>cup</th><th class="num">rim</th><th class="num">throat</th><th class="num">cm&sup3;</th>
+<th class="num">mode 1</th><th></th><th class="num">mode 2</th><th></th><th class="num">mode 3</th><th></th></tr></thead>
+<tbody><tr><td>small</td><td class="num">13 mm</td><td class="num">3.6 mm</td><td class="num">0.45</td><td class="num">321 Hz</td><td>E4-46c</td><td class="num">957 Hz</td><td>A#5+45c</td><td class="num">1586 Hz</td><td>G6+20c</td></tr><tr><td>wide</td><td class="num">16 mm</td><td class="num">4.4 mm</td><td class="num">0.95</td><td class="num">318 Hz</td><td>D#4+38c</td><td class="num">944 Hz</td><td>A#5+22c</td><td class="num">1546 Hz</td><td>G6-24c</td></tr></tbody></table></div>
+<div class="prose"><p>The prediction to test: the first register is not a slot. Its pitch follows the lips continuously
+from about 150 Hz up to the first peak, like a trombone's pedal notes. Modes 2 and 3 are slots that hold over a
+wide range of lip tension (about 885 to 955 Hz, and about 1550 Hz).</p></div></section>
+<section class="group"><h2>Section D: a side tube as a lever</h2>
+<div class="prose"><p>A 4 mm tube leaves the bore 57 mm from the labium; a silicone tube pushed into its socket is
+closed wherever the player pinches it. As the closed length passes the length whose quarter-wave resonance is
+D5, the bore's first mode splits in two. The passive acoustics (standard physics) gives the split; what the jet
+does with it (the note column) is the model's guess, graded speculative.</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th class="num">pinched at</th><th class="num">passive modes (Hz)</th><th>note, jet model, 1000 Pa</th>
+<th class="num">cents re D5</th><th class="num">dB SPL</th></tr></thead>
+<tbody><tr><td class="num">60 mm</td><td class="num">582, 1126</td><td>585 Hz (D5-8c)</td><td class="num">-16</td><td class="num">83</td></tr><tr><td class="num">90 mm</td><td class="num">574, 892</td><td>579 Hz (D5-25c)</td><td class="num">-33</td><td class="num">82</td></tr><tr><td class="num">110 mm</td><td class="num">564, 752</td><td>571 Hz (D5-48c)</td><td class="num">-56</td><td class="num">81</td></tr><tr><td class="num">120 mm</td><td class="num">554, 708</td><td>two voices: 565 and 3061 Hz</td><td class="num">&ndash;</td><td class="num">80</td></tr><tr><td class="num">130 mm</td><td class="num">540, 670</td><td>two voices: 555 and 3049 Hz</td><td class="num">&ndash;</td><td class="num">83</td></tr><tr><td class="num">140 mm</td><td class="num">522, 644</td><td>two voices: 1178 and 3007 Hz</td><td class="num">&ndash;</td><td class="num">61</td></tr><tr><td class="num">150 mm</td><td class="num">500, 628</td><td>two voices: 1178 and 3081 Hz</td><td class="num">&ndash;</td><td class="num">61</td></tr><tr><td class="num">160 mm</td><td class="num">476, 618</td><td>two voices: 627 and 3069 Hz</td><td class="num">&ndash;</td><td class="num">61</td></tr><tr><td class="num">180 mm</td><td class="num">430, 606</td><td>612 Hz (D#5-29c)</td><td class="num">+63</td><td class="num">82</td></tr><tr><td class="num">200 mm</td><td class="num">392, 601</td><td>605 Hz (D#5-49c)</td><td class="num">+43</td><td class="num">81</td></tr><tr><td class="num">240 mm</td><td class="num">331, 594</td><td>597 Hz (D5+28c)</td><td class="num">+20</td><td class="num">83</td></tr></tbody></table></div>
+<div class="prose"><ul>
+<li>Up to about 110 mm the note flattens, by up to 50 cents.</li>
+<li>From 130 to 160 mm the note weakens by about 20 dB and breaks: octave jumps or two voices at once.</li>
+<li>From 180 to 240 mm it sits 30 to 70 cents sharp, falling back toward D5 as the tube lengthens.</li>
+<li>Control: the section with its plug in should sound like the Straight.</li>
+</ul></div></section>
+<section class="group"><h2>Listen to the predictions</h2><article class="item"><div class="player"><audio controls preload="none" src="audio/lips_glide_small.mp3"></audio></div><p class="note">Small cup, D fingering: the lips glide from slack to tight</p></article><article class="item"><div class="player"><audio controls preload="none" src="audio/lips_scale_small.mp3"></audio></div><p class="note">Small cup: the seven fingerings on the low register, then the next one up</p></article><article class="item"><div class="player"><audio controls preload="none" src="audio/sectionD_plain.mp3"></audio></div><p class="note">The plain Straight at 1000 Pa, for comparison</p></article><article class="item"><div class="player"><audio controls preload="none" src="audio/sectionD_L60.mp3"></audio></div><p class="note">Section D, tube pinched at 60 mm, 1000 Pa</p></article><article class="item"><div class="player"><audio controls preload="none" src="audio/sectionD_L110.mp3"></audio></div><p class="note">Section D, tube pinched at 110 mm, 1000 Pa</p></article><article class="item"><div class="player"><audio controls preload="none" src="audio/sectionD_L130.mp3"></audio></div><p class="note">Section D, tube pinched at 130 mm, 1000 Pa</p></article><article class="item"><div class="player"><audio controls preload="none" src="audio/sectionD_L160.mp3"></audio></div><p class="note">Section D, tube pinched at 160 mm, 1000 Pa</p></article><article class="item"><div class="player"><audio controls preload="none" src="audio/sectionD_L200.mp3"></audio></div><p class="note">Section D, tube pinched at 200 mm, 1000 Pa</p></article><article class="item"><div class="player"><audio controls preload="none" src="audio/sectionD_L240.mp3"></audio></div><p class="note">Section D, tube pinched at 240 mm, 1000 Pa</p></article></section>
+
+<footer><p>DigitalSynth: a 3D-printed wind instrument designed with a physical-model simulator. Generated by
+<code>python -m web.build</code> from the repository's own outputs.</p></footer>
+</div>
+</body>
+</html>
