@@ -1,0 +1,42 @@
+v3_stub.json: P 700 Pa, jet {'y0_m': 0.0003, 'alpha_h': 0.35, 'noise': 0.06, 'cp_over_u': 0.45, 'b_over_h': 0.4, 'alpha_v': 0.6, 'gain_model': 'lowpass', 's_lp': 0.3}
+note  beats reg  target     got  cents     blown  fingering
+A5     3.00   1   880.0   860.9    -38    700 Pa  XXOOOO
+G5     1.00   1   784.0   774.1    -22    700 Pa  XXXOOO
+F#5    2.00   1   740.0   734.0    -14    700 Pa  XXXXOO
+D6     4.00   2  1174.7  1165.2    -14   1680 Pa  OXXXXX
+D6     2.00   2  1174.7  1165.2    -14   1680 Pa  OXXXXX
+E6     4.00   2  1318.5  1281.0    -50   1680 Pa  XXXXXO
+A6     2.00   2  1760.0   870.9  -1218   1260 Pa  XXOOOO  <-- wrong regime
+F#6    6.00   2  1480.0  1421.3    -70   2800 Pa  XXXXOO
+E6     4.00   2  1318.5  1281.0    -50   1680 Pa  XXXXXO
+B6     2.00   2  1975.5   966.3  -1238   1260 Pa  XOOOOO  <-- wrong regime
+A6     4.00   2  1760.0   870.9  -1218   1260 Pa  XXOOOO  <-- wrong regime
+G6     2.00   2  1568.0  1495.4    -82   4550 Pa  XXXOOO
+F#6    4.00   2  1480.0  1421.3    -70   2800 Pa  XXXXOO
+D6     2.00   2  1174.7  1165.2    -14   1680 Pa  OXXXXX
+B5     6.00   1   987.8   955.2    -58    700 Pa  XOOOOO
+A5     3.00   1   880.0   860.9    -38    700 Pa  XXOOOO
+G5     1.00   1   784.0   774.1    -22    700 Pa  XXXOOO
+F#5    2.00   1   740.0   734.0    -14    700 Pa  XXXXOO
+D6     4.00   2  1174.7  1165.2    -14   1680 Pa  OXXXXX
+D6     2.00   2  1174.7  1165.2    -14   1680 Pa  OXXXXX
+E6     4.00   2  1318.5  1281.0    -50   1680 Pa  XXXXXO
+B6     2.00   2  1975.5   966.3  -1238   1260 Pa  XOOOOO  <-- wrong regime
+A6     4.00   2  1760.0   870.9  -1218   1260 Pa  XXOOOO  <-- wrong regime
+B6     1.00   2  1975.5   966.3  -1238   1260 Pa  XOOOOO  <-- wrong regime
+C#7    1.00   2  2217.5  1069.7  -1262   1260 Pa  OOOOOO  <-- wrong regime
+D7     3.00   2  2349.3  1157.1  -1226   1260 Pa  XXXXXX  <-- wrong regime
+C#7    1.00   2  2217.5  1069.7  -1262   1260 Pa  OOOOOO  <-- wrong regime
+B6     2.00   2  1975.5   966.3  -1238   1260 Pa  XOOOOO  <-- wrong regime
+C#7    4.00   2  2217.5  1069.7  -1262   1260 Pa  OOOOOO  <-- wrong regime
+A6     2.00   2  1760.0   870.9  -1218   1260 Pa  XXOOOO  <-- wrong regime
+F#6   10.00   2  1480.0  1421.3    -70   2800 Pa  XXXXOO
+B5     1.00   1   987.8   955.2    -58    700 Pa  XOOOOO
+C#6    1.00   1  1108.7  1052.6    -90    700 Pa  OOOOOO
+D6     3.00   2  1174.7  1165.2    -14   1680 Pa  OXXXXX
+C#6    1.00   1  1108.7  1052.6    -90    700 Pa  OOOOOO
+B5     2.00   1   987.8   955.2    -58    700 Pa  XOOOOO
+C#6    4.00   1  1108.7  1052.6    -90    700 Pa  OOOOOO
+A5     2.00   1   880.0   860.9    -38    700 Pa  XXOOOO
+B5    12.00   1   987.8   955.2    -58    700 Pa  XOOOOO
+wrote tunes/out/inner_light_v3_stub.wav: 25.2 s

@@ -5,3 +5,7 @@ __pycache__/
 *.gcode
 *.3mf
 notes/recordings/*.wav
+# rendered audio is regenerable from the code (python -m synth.gallery,
+# synth.testprint, tunes.play); docs/audio carries the MP3s for listening
+synth/out/**/*.wav
+tunes/out/*.wav

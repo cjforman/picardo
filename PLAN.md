@@ -464,3 +464,85 @@ D:\Source\DigitalSynth\
 - 2026-10-30 18:20: design round 2 from the calibration: body v3 (258.6 mm,
   holes drawn 1.1 mm oversize) and head v3 (cut-up 5.5) sliced together in
   recorder_set/body_head_v3 (6:08, 42.9 g); awaiting the print decision.
+- 2026-10-31: picardo simulator brief v2 (`notes/picardo_simulator_brief_v2.md`),
+  steps 1 and 2 delivered for review; stopped before step 3 as the brief
+  says. Research: `notes/lyrebird.md` (three pairs of syringeal muscles
+  confirmed, "seven in most oscines" corrected to four, or four to nine by
+  modern counts) and `notes/mechanism_catalogue.md` (M/S/X grades, with
+  push-backs on the Tesla valve, strand lock-in, sympathetic strands and the
+  "ring modulator"). `synth/`: modular time-domain framework (per-sample
+  Thevenin one-ports, reflection-function bores from the 1D model,
+  jet-drive source, two-monopole radiation), CLI `python -m synth render`,
+  9 unit tests passing (16 with `sim/`). Validation on the v2 recordings
+  (`python -m synth.validate`, `synth/out/validation_D5_v2.png`): Straight
+  fitted to 2.1 dB rms, but Stub and Bulge predicted 12 to 16 dB too dark
+  at H2 to H4 and the register change reproduced only for the Stub;
+  decision 4 NOT met, robustly across the jet constants. Diagnosis and
+  next steps in `notes/synth.md`. On the owner's word that v3 plays much
+  better, the validation is head-aware and will be rerun on the v3
+  recordings; a v3 prediction made before the recording is in
+  `synth/out/prediction_D5_v3.*`. Nothing committed, printed, downloaded
+  or rented.
+- 2026-11-01: v3 recorded (head+voices, Straight, Stub, Bulge, Straight
+  again; `3DParts/recorder_set/V3_*.MOV`, WAVs beside them). v3 sounds far
+  richer than v2 (D5 H2 within 4 dB of H1), the Stub's H3 notch is plain
+  (13 to 18 dB), the Stub overblows to D7 and never the twelfth. v3 is in
+  tune as built (17 cents rms; mouth correction refits to 25.5 mm,
+  `design/calibration_v3.json`, `analysis/calibrate_v3.py`). The
+  pre-registered v2-fitted prediction for v3 failed (8 to 34 dB too dark).
+  Refitted on the two v3 Straight videos: Straight 2.9 dB rms, but Stub and
+  Bulge predicted 7 to 23 dB off at H2 to H4 with constant or low-pass jet
+  gain; decision 4 still NOT met. A direct test rejected the jet-feedback
+  explanation; the robust disagreement is that inserting either section
+  lowers the model's even harmonics while the recordings raise them. Next
+  candidates in `notes/synth.md`: measure blowing pressure (water
+  manometer), and a nonlinear junction loss at the section. Design
+  principle from the owner recorded in `notes/mechanism_catalogue.md`: one
+  material plus player skill first; other simple materials allowed; no
+  electronics. Nothing committed, printed, downloaded or rented.
+- 2026-11-01 (later): junction loss tested and ruled out (physical
+  coefficients change nothing; 100 times moves the Stub's notch but not
+  H2). On the owner's request the catalogue became modules with a
+  listening gallery: reed, lips, free reed (PLA and brass), Aeolian
+  strands, noise port, jet on a Helmholtz cavity, twin flues, film port,
+  feedback tube (with and without a Tesla-like entrance), free reed in the
+  bore wall, reed cross fingerings (`synth/sources.py`, `branches.py`,
+  `junction.py`, `gallery.py`; 25 tests passing). Fourteen WAVs in
+  `synth/out/gallery/`, private listening page
+  https://claude.ai/artifact/QWnwSo3ZaQ21X4WexLvm7u . Findings in
+  `notes/synth.md`: lips are the surest new voice; a PLA free reed is
+  marginal; a free reed in the bore wall kills the jet; strands and slits
+  are about 20 dB down; Tesla rectification inaudible; a feedback tube
+  makes a jet multiphonic. Decision 4 still unmet; nothing committed,
+  printed, downloaded or rented.
+- 2026-11-01 (evening): test print 1 designed and predicted before
+  printing (`synth/testprint.py`, `design/testprint.json`,
+  `synth/out/testprint/predictions.md`). Two cup mouthpieces and section D
+  (section A with a 4 mm side port into a socket for a pinched silicone
+  tube, plus a plug) on one plate, all on the v3 joint.
+  - The lip model was corrected: the lips' swept flow had the wrong sign
+    and pumped energy in. Lips are now a sideways valve whose mass falls
+    as they tighten. The gallery's lips clip was re-rendered; the
+    published page still has the old one.
+  - Predictions for the cups: the first register bends continuously up to
+    the first peak (321 Hz on the D fingering); modes 2 and 3 are slots
+    (about 950 and 1550 Hz).
+  - Predictions for section D: D5 flattens up to 50 cents for tubes up to
+    110 mm, breaks or weakens about 20 dB between 130 and 160 mm (the
+    multiphonic zone, X), and sits 30 to 70 cents sharp from 180 to
+    240 mm.
+  - The windway feedback half needs a head with a port and is deferred.
+  - 25 tests pass. Nothing committed, printed, downloaded or rented. The
+    parts design is for a session in Edwin with `/part`; printing waits
+    for the owner's yes.
+- 2026-11-08: a web component for DigitalSynth (staying one repository,
+  private for now). `web/build.py` writes a static site to `docs/` (1.8 MB:
+  home, Sound Lab, validation on v3, test print 1 with its predictions and
+  MP3s); private preview https://claude.ai/artifact/Hroey6RAtmR29RD9dRjXmm .
+  On the way the gallery's lips clip moved to the small cup of test print 1
+  (with the corrected lips the plain 15 mm mouthpiece sustained only one
+  mode), and the gallery's feedback-tube text now says the multiphonic is
+  the jet model's guess. No GitHub repository exists yet (none found under
+  cjforman); Pages needs one, public or a paid plan. Test print 1 was
+  printed on 2026-11-02; the fits need rework (parts session) before the
+  recordings. 25 tests pass; nothing committed or pushed.

@@ -105,6 +105,13 @@ class VoiceFlute(bore1d.Flute):
         return steps
 
     def bore_impedance(self, f, open_holes):
+        (A, B, C, D), zl = self.bore_chain(f, open_holes)
+        return (A * zl + B) / (C * zl + D)
+
+    def bore_chain(self, f, open_holes):
+        """The chain matrix from the labium plane to the foot and the foot's
+        radiation load: ((A, B, C, D), zl), so that the foot flow is
+        U_foot = U_labium / (C zl + D)."""
         w = 2.0 * math.pi * np.asarray(f, float)
         events = [(xh, "hole", i) for i, (xh, b) in enumerate(self.holes)]
         if self.branch:
@@ -131,8 +138,7 @@ class VoiceFlute(bore1d.Flute):
                 radius = arg
         m = bore1d.mat_mul(m, bore1d.cylinder(w, self.length - x, self.a, self.c, self.rho))
         zl = bore1d.radiation_unflanged(w, self.a, self.c, self.rho)
-        A, B, C, D = m
-        return (A * zl + B) / (C * zl + D)
+        return m, zl
 
     def admittance_db(self, f, open_holes):
         """20 log10 of the admittance the jet sees, 1/|Z_mouth + Z_bore|."""

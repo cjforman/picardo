@@ -1,0 +1,42 @@
+v3_straight.json: P 700 Pa, jet {'y0_m': 0.0003, 'alpha_h': 0.35, 'noise': 0.06, 'cp_over_u': 0.45, 'b_over_h': 0.4, 'alpha_v': 0.6, 'gain_model': 'lowpass', 's_lp': 0.3}
+note  beats reg  target     got  cents     blown  fingering
+A5     3.00   1   880.0   877.0     -6    700 Pa  XXOOOO
+G5     1.00   1   784.0   784.9     +2    700 Pa  XXXOOO
+F#5    2.00   1   740.0   740.8     +2    700 Pa  XXXXOO
+D6     4.00   2  1174.7  1195.2    +30   1680 Pa  OXXXXX
+D6     2.00   2  1174.7  1195.2    +30   1680 Pa  OXXXXX
+E6     4.00   2  1318.5  1323.1     +6   1680 Pa  XXXXXO
+A6     2.00   2  1760.0  1753.9     -6   2800 Pa  XXOOOO
+F#6    6.00   2  1480.0  1481.7     +2   2100 Pa  XXXXOO
+E6     4.00   2  1318.5  1323.1     +6   1680 Pa  XXXXXO
+B6     2.00   2  1975.5  1968.7     -6   4550 Pa  XOOOOO
+A6     4.00   2  1760.0  1753.9     -6   2800 Pa  XXOOOO
+G6     2.00   2  1568.0  1566.2     -2   2100 Pa  XXXOOO
+F#6    4.00   2  1480.0  1481.7     +2   2100 Pa  XXXXOO
+D6     2.00   2  1174.7  1195.2    +30   1680 Pa  OXXXXX
+B5     6.00   1   987.8   977.5    -18    700 Pa  XOOOOO
+A5     3.00   1   880.0   877.0     -6    700 Pa  XXOOOO
+G5     1.00   1   784.0   784.9     +2    700 Pa  XXXOOO
+F#5    2.00   1   740.0   740.8     +2    700 Pa  XXXXOO
+D6     4.00   2  1174.7  1195.2    +30   1680 Pa  OXXXXX
+D6     2.00   2  1174.7  1195.2    +30   1680 Pa  OXXXXX
+E6     4.00   2  1318.5  1323.1     +6   1680 Pa  XXXXXO
+B6     2.00   2  1975.5  1968.7     -6   4550 Pa  XOOOOO
+A6     4.00   2  1760.0  1753.9     -6   2800 Pa  XXOOOO
+B6     1.00   2  1975.5  1968.7     -6   4550 Pa  XOOOOO
+C#7    1.00   2  2217.5  1107.5  -1202   1260 Pa  OOOOOO  <-- wrong regime
+D7     3.00   2  2349.3  1181.5  -1190   1260 Pa  XXXXXX  <-- wrong regime
+C#7    1.00   2  2217.5  1107.5  -1202   1260 Pa  OOOOOO  <-- wrong regime
+B6     2.00   2  1975.5  1968.7     -6   4550 Pa  XOOOOO
+C#7    4.00   2  2217.5  1107.5  -1202   1260 Pa  OOOOOO  <-- wrong regime
+A6     2.00   2  1760.0  1753.9     -6   2800 Pa  XXOOOO
+F#6   10.00   2  1480.0  1481.7     +2   2100 Pa  XXXXOO
+B5     1.00   1   987.8   977.5    -18    700 Pa  XOOOOO
+C#6    1.00   1  1108.7  1089.7    -30    700 Pa  OOOOOO
+D6     3.00   2  1174.7  1195.2    +30   1680 Pa  OXXXXX
+C#6    1.00   1  1108.7  1089.7    -30    700 Pa  OOOOOO
+B5     2.00   1   987.8   977.5    -18    700 Pa  XOOOOO
+C#6    4.00   1  1108.7  1089.7    -30    700 Pa  OOOOOO
+A5     2.00   1   880.0   877.0     -6    700 Pa  XXOOOO
+B5    12.00   1   987.8   977.5    -18    700 Pa  XOOOOO
+wrote tunes/out/inner_light_v3_straight.wav: 25.2 s

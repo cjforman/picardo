@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "C:\\Users\\User\\.conda\\envs\\tmviz\\python.exe",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "D:\\Source\\DigitalSynth\\docs"],
+      "port": 8765
+    }
+  ]
+}

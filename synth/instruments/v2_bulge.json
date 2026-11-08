@@ -1,0 +1,58 @@
+{
+ "name": "v2_bulge",
+ "note": "head v2 + voice section + baseline body, recorded 2026-10-30; calibrated",
+ "temp_c": 25.0,
+ "bore": {
+  "d_mm": 13.5,
+  "wall_mm": 2.75,
+  "length_mm": 263.2087707519531,
+  "holes": [
+   {
+    "x_mm": 115.93923950195312,
+    "d_mm": 4.900000000000001
+   },
+   {
+    "x_mm": 136.98513793945312,
+    "d_mm": 5.900000000000001
+   },
+   {
+    "x_mm": 158.50564575195312,
+    "d_mm": 6.400000000000001
+   },
+   {
+    "x_mm": 178.13943481445312,
+    "d_mm": 3.9000000000000012
+   },
+   {
+    "x_mm": 195.83963012695312,
+    "d_mm": 7.400000000000001
+   },
+   {
+    "x_mm": 221.83670043945312,
+    "d_mm": 6.900000000000001
+   }
+  ],
+  "branch": null,
+  "bulge": {
+   "x_mm": 34.0,
+   "cyl_len_mm": 5.355438232421875,
+   "d_mm": 17.0,
+   "cone_mm": 1.75
+  }
+ },
+ "head": {
+  "mouth_corr_mm": 27.0,
+  "windway_h_mm": 1.1,
+  "windway_w_mm": 10.5,
+  "windway_len_mm": 26.0,
+  "cutup_mm": 4.2,
+  "labium_offset_mm": 0.15
+ },
+ "fingering": {
+  "open_holes": []
+ },
+ "mic": {
+  "r_window_m": 0.4,
+  "r_foot_m": 0.48
+ }
+}

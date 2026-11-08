@@ -247,3 +247,37 @@ window is 1.3 mm longer), so expect the scale a few cents off and
 recalibrate from the next scale; the 1.1 mm offset blends real hole
 shrink with model error, so hole 4 (6.1 mm drawn) may want a touch of
 reaming if F#5 lands flat.
+
+**Printed** 2026-10-30 23:24 to 2026-10-31 05:33 (6 h 09 min, as estimated).
+The first attempt was refused by Edwin's park check (the Duet still had
+the unguarded tool-change macros); with the owner's yes the eight guarded
+tfree/tpre macros were uploaded to 0:/sys and verified, then the print ran
+clean: two Wi-Fi status retries in six hours, struts bridged, all finger
+holes open. At the end the guarded T-1 left the bed 10 mm below the part
+(z 184.95) instead of raising it to 65 mm: the 175 mm body survived its
+own park. Timelapse in `body_head_v3/timelapse/`.
+
+## v3 fitted (2026-10-31)
+
+Head v3, Straight and body v3 fit together well on the 0.15 / 0.3 conical
+tenons.  The block did not: a straight 13.85 mm plug in the 14.0 mm cavity
+(0.15 mm clearance, never updated after the 2026-10-30 fit test, which found
+a straight tenon needs 0.4) wedged half way.  Short of the ledge the jet flew
+free across the open cavity and the head only hissed; hammered home to the
+ledge it speaks, and the first register is much easier to control than v2's
+(cut-up 5.5 mm, exit 1.0 mm, as designed).  So the hiss was the block, not
+the voicing.
+
+`block()` in recorder_baseline.scad now follows the tenon recipe: conical
+(0.15 under the cavity at the handle, 0.3 narrower at the face), face edge
+chamfered 0.5 against the first-layer lip, and a 16 mm flange on the handle
+that lands on the mouth end when the face reaches the ledge, so the stop no
+longer relies on the 0.25 mm step.  Not printed: the hammered block is in and
+working.  To get a block out, tap it toward the mouth with a 12 mm dowel up
+the bore from the socket end.
+
+Design note for a later head: the windway is 10.5 mm wide but the block's
+flat is only a 5.5 mm chord (floor 0.4 mm below the bore line), so for 2.8 to
+3.3 mm either side of centre the windway floor is a sub-extrusion sliver of
+wall opening onto the block clearance gap.  A deeper flat (floor about 2.2 mm
+below the bore line) or a narrower windway would close it.

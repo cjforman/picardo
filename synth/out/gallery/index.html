@@ -1,0 +1,266 @@
+<title>Picardo Sound Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  /* layout: one reading column of specimen rows, findings first, a dB scale on every row */
+  --bg:#f3f5f4; --panel:#ffffff; --ink:#18232a; --muted:#56656d; --rule:#d5dcdc;
+  --accent:#2f6f73; --brass:#a8742a; --m:#2e7d4f; --s:#2f5f9e; --x:#b0661b; --track:#e3e8e8;
+  --display:"Familjen Grotesk",system-ui,sans-serif; --body:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11181c; --panel:#18222a; --ink:#e4ecee; --muted:#9aaab2; --rule:#2a3740;
+  --accent:#6fb6b8; --brass:#d9a556; --m:#5fbf86; --s:#7aa6e6; --x:#e59a52; --track:#25323b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11181c; --panel:#18222a; --ink:#e4ecee; --muted:#9aaab2; --rule:#2a3740;
+  --accent:#6fb6b8; --brass:#d9a556; --m:#5fbf86; --s:#7aa6e6; --x:#e59a52; --track:#25323b; color-scheme:dark}
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.55}
+.wrap{max-width:860px; margin:0 auto; padding-block:32px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex; flex-direction:column; gap:40px}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; margin:0}
+h1{font-size:2.3rem; letter-spacing:-0.01em; line-height:1.1}
+h2{font-size:1.35rem}
+h3{font-size:1.06rem; line-height:1.3}
+.intro{display:flex; flex-direction:column; gap:12px; max-width:65ch}
+.intro p{margin:0; color:var(--muted)}
+.eyebrow{font-family:var(--mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+.legend{display:flex; flex-wrap:wrap; gap:14px; font-size:.9rem; color:var(--muted)}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.chip{display:inline-grid; place-items:center; width:1.6em; height:1.6em; border-radius:4px; font-family:var(--mono);
+  font-size:.78rem; font-weight:700; color:var(--panel)}
+.chip.m{background:var(--m)} .chip.s{background:var(--s)} .chip.x{background:var(--x)}
+.gradenote{font-family:var(--mono); font-size:.72rem; color:var(--muted); margin-left:6px}
+.findings{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px 22px;
+  border-top:2px solid var(--ink); padding-top:18px}
+.finding{min-width:0}
+.finding b{font-family:var(--display); display:block; margin-bottom:2px}
+.finding p{margin:0; font-size:.93rem; color:var(--muted)}
+section.group{display:flex; flex-direction:column; gap:14px}
+.group > p{margin:0; color:var(--muted)}
+.item{background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:16px 18px;
+  display:flex; flex-direction:column; gap:10px; min-width:0}
+.item-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
+.item-head h3{min-width:0}
+.grades{display:flex; align-items:center; gap:4px; flex-shrink:0}
+.player{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px}
+audio{width:min(100%,360px); height:36px}
+.level{display:flex; align-items:center; gap:8px; flex:1 1 180px; min-width:0}
+.track{flex:1; height:6px; background:var(--track); border-radius:3px; overflow:hidden; position:relative}
+.fill{height:100%; background:var(--brass)}
+.db{font-family:var(--mono); font-size:.85rem; font-variant-numeric:tabular-nums; white-space:nowrap}
+.db small{color:var(--muted); font-size:.72rem}
+.note{margin:0; max-width:70ch}
+.levels{margin:0; font-family:var(--mono); font-size:.78rem; color:var(--accent)}
+.meta{margin:0; font-family:var(--mono); font-size:.72rem; color:var(--muted)}
+.scale-note{font-family:var(--mono); font-size:.75rem; color:var(--muted); margin:0}
+footer{color:var(--muted); font-size:.85rem; border-top:1px solid var(--rule); padding-top:14px}
+footer p{margin:0 0 6px}
+audio:focus-visible,a:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+</style>
+<div class="wrap">
+  <header class="intro">
+    <span class="eyebrow">DigitalSynth &middot; picardo simulator &middot; 2026-11-01</span>
+    <h1>Picardo Sound Lab</h1>
+    <p>Every sound here is computed, not recorded: a time-domain physical model of a 3D-printed wind instrument
+    (the v3 head and body, 13.5 mm bore, D5 at 590 Hz), driven by one mechanism from the catalogue at a time.
+    Each clip is normalised for listening; the bar shows its true level at a microphone 0.4 m from the window.</p>
+    <p>Only the jet on the bore has been compared with recordings, and it predicts the plain bore well but not
+    the even harmonics of a modified one. Everything else is the model's opinion, graded by how far the physics
+    behind it can be trusted.</p>
+    <div class="legend"><span><span class="chip m">M</span> measured here</span>
+      <span><span class="chip s">S</span> standard physics, never printed here</span>
+      <span><span class="chip x">X</span> speculative</span></div>
+  </header>
+  <section class="group"><h2>What the sounds showed</h2><div class="findings"><div class="finding"><b>Lips are the surest new voice.</b><p>Buzzed into a printed cup mouthpiece, the body becomes a cylindrical cornett: the lowest register bends with the lips, the upper ones slot. Standard physics, no new material, all player skill.</p></div><div class="finding"><b>A free reed sings its own pitch, but not in PLA.</b><p>The modelled PLA tongue needs about 1.5 kPa to start, brass under 0.5 kPa: plastic damps a hundred times more. The self-pitched voice may be the one place a second material earns its keep.</p></div><div class="finding"><b>Two voices need two filters, or a valve that closes.</b><p>A free reed set into the bore wall leaks the bore&#x27;s resonance away through its slot, and when it sounds it takes over the jet. Beside the bore it is a true second voice.</p></div><div class="finding"><b>Strands and slits are quiet.</b><p>An Aeolian chord sits about 19 dB under the whistle, a hiss port about 20 dB under. Colour, not voice.</p></div><div class="finding"><b>A Tesla valve does nothing here.</b><p>In a feedback tube its rectification changes the sound by under 0.2 dB against a plain entrance of the same loss.</p></div><div class="finding"><b>A side tube bends the note, then breaks it.</b><p>A closed tube off the bore flattens D5 while it is short and sharpens it while it is long; in between, where its quarter-wave meets D5, the note weakens and the jet can hold two regimes at once. The bend is standard physics, the two voices speculative: test print 1 checks both.</p></div></div></section>
+  <section class="group"><h2>The source we have measured</h2><p>A flue jet on the printed v3 bore, the one mechanism compared with recordings.</p>
+  <article class="item" id="sections">
+    <header class="item-head">
+      <h3>Jet on the v3 bore: Straight, Stub, Bulge (D5)</h3>
+      <div class="grades"><span class="chip m">M</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="sections.wav"></audio>
+      <div class="level" title="82 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:70.3%"></div></div><span class="db">82<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">The validated source on the three measured sections, in that order. The Stub&#x27;s missing third harmonic is the model&#x27;s surest prediction; its even harmonics on Stub and Bulge are not trusted (they failed against the recordings).</p>
+    
+    <p class="meta">sections.wav &middot; 4.9 s</p>
+  </article>
+  <article class="item" id="scale">
+    <header class="item-head">
+      <h3>Jet scale on the v3 Straight</h3>
+      <div class="grades"><span class="chip m">M</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="scale.wav"></audio>
+      <div class="level" title="80 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:66.5%"></div></div><span class="db">80<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">D5 to C#6, the six finger holes opened from the foot. Pitch from the calibrated 1D model (13 cents rms on the real scale).</p>
+    
+    <p class="meta">scale.wav &middot; 3.6 s</p>
+  </article>
+  <article class="item" id="crescendo">
+    <header class="item-head">
+      <h3>Crescendo on D5, 150 to 2500 Pa (Straight)</h3>
+      <div class="grades"><span class="chip m">M</span><span class="chip s">S</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="crescendo.wav"></audio>
+      <div class="level" title="86 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:77.2%"></div></div><span class="db">86<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">Blowing harder brightens the note and flips the register. The model&#x27;s first register spans a wider pressure range than the real head&#x27;s.</p>
+    
+    <p class="meta">crescendo.wav &middot; 4.0 s</p>
+  </article></section><section class="group"><h2>Other sources from the catalogue</h2><p>Each drives the same printed body, or sounds on its own.</p>
+  <article class="item" id="lips">
+    <header class="item-head">
+      <h3>The player&#x27;s lips on the small cup of test print 1: a call on modes 1 to 4</h3>
+      <div class="grades"><span class="chip s">S</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="lips.wav"></audio>
+      <div class="level" title="96 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:94.2%"></div></div><span class="db">96<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">Catalogue A3, the most certain new source: on the small cup of test print 1 the body becomes a cylindrical cornett, and the lip tension picks the mode (1st to 4th here, D fingering). The first sits below its broad peak and bends with the lips; the upper ones slot.</p>
+    
+    <p class="meta">lips.wav &middot; 2.9 s</p>
+  </article>
+  <article class="item" id="reed">
+    <header class="item-head">
+      <h3>Single reed on the reed head + v3 body (clarinet mode), the seven D fingerings</h3>
+      <div class="grades"><span class="chip s">S</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="reed.wav"></audio>
+      <div class="level" title="70 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:49.8%"></div></div><span class="db">70<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">Catalogue A2. D to G speak an octave and more below the whistle (257 to 329 Hz) with odd harmonics only, the clarinet signature. A to C# squeal near the reed&#x27;s own resonance: with the flute&#x27;s large holes open the bore&#x27;s peaks are too weak to hold a reed. A reed body needs smaller holes in its own places (sim/reed.py).</p>
+    
+    <p class="meta">reed.wav &middot; 4.1 s</p>
+  </article>
+  <article class="item" id="freereed">
+    <header class="item-head">
+      <h3>Free reed in free air: PLA tongue, then brass tongue</h3>
+      <div class="grades"><span class="chip x">X</span><span class="chip s">S</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="freereed.wav"></audio>
+      <div class="level" title="91 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:84.7%"></div></div><span class="db">91<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">Catalogue A7, self-pitched: each sounds at its own tongue frequency (830, 890 Hz) whatever the breath. The PLA tongue needs about 1.5 kPa to start (its damping is a hundred times brass&#x27;s); the flutter force that drives both is a phenomenological term.</p>
+    
+    <p class="meta">freereed.wav &middot; 3.0 s</p>
+  </article>
+  <article class="item" id="ocarina">
+    <header class="item-head">
+      <h3>Jet on a Helmholtz cavity: a 20 cm3 ocarina, holes 0 1 2 3 4 2 0</h3>
+      <div class="grades"><span class="chip s">S</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="ocarina.wav"></audio>
+      <div class="level" title="95 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:91.7%"></div></div><span class="db">95<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">Catalogue A6. Pitch set by the total open area over the volume, not by where the holes are. Nearly sinusoidal: no harmonic resonances above.</p>
+    
+    <p class="meta">ocarina.wav &middot; 3.4 s</p>
+  </article>
+  <article class="item" id="twinjet">
+    <header class="item-head">
+      <h3>Two flues on one window (cut-ups 5.5 and 3 mm), crescendo</h3>
+      <div class="grades"><span class="chip x">X</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="twinjet.wav"></audio>
+      <div class="level" title="83 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:72.0%"></div></div><span class="db">83<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">Catalogue C2. The short-cut-up jet prefers higher modes than the long one; at some pressures both regimes can be sustained at once. Mostly the stronger one wins.</p>
+    
+    <p class="meta">twinjet.wav &middot; 3.5 s</p>
+  </article>
+  <article class="item" id="aeolian">
+    <header class="item-head">
+      <h3>Aeolian strand chord (0.8, 1.2, 1.8 mm) in a breath swell; alone (normalised), then at true level beside the jet&#x27;s D5</h3>
+      <div class="grades"><span class="chip s">S</span><span class="chip x">X</span><span class="gradenote">S tone, X lock-in</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="aeolian.wav"></audio>
+      <div class="level" title="80 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:66.8%"></div></div><span class="db">80<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">Catalogue A4. Each strand whistles at 0.2 U / D and slides with the breath; tuned to the shedding, they still do not lock (PLA is too heavy and damped in air). At its physical level the chord is barely audible against the whistle: about 20 dB down.</p>
+    <p class="levels">True levels at the mic: strands 63 dB, jet 82 dB</p>
+    <p class="meta">aeolian.wav &middot; 6.1 s</p>
+  </article>
+  <article class="item" id="noise">
+    <header class="item-head">
+      <h3>Noise port (1 mm slit at 30 m/s): alone (normalised), then at its estimated level with the jet</h3>
+      <div class="grades"><span class="chip s">S</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="noise.wav"></audio>
+      <div class="level" title="80 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:66.2%"></div></div><span class="db">80<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">Catalogue A8: a breath-noise colour for breathy targets.</p>
+    <p class="levels">True levels at the mic: hiss 61 dB, jet 82 dB</p>
+    <p class="meta">noise.wav &middot; 4.1 s</p>
+  </article></section><section class="group"><h2>Branches, couplers and two voices</h2><p>Things plugged into the bore that change what the source does.</p>
+  <article class="item" id="dizi">
+    <header class="item-head">
+      <h3>Dizi film: the Straight plain, then with a film over a 6 mm hole 60 mm from the labium</h3>
+      <div class="grades"><span class="chip s">S</span><span class="chip x">X</span><span class="gradenote">S kind, X model</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="dizi.wav"></audio>
+      <div class="level" title="82 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:70.2%"></div></div><span class="db">82<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">Catalogue B8. The film is soft until it goes taut, then hard, so it buzzes: a few dB more upper partials here. A slacker, heavier film (a resonance near 400 Hz) acted as a mass-loaded hole and threw the jet off D5 altogether. The film&#x27;s stiffness law and slack are guesses; a film over a printed ring is a one-evening test.</p>
+    
+    <p class="meta">dizi.wav &middot; 3.7 s</p>
+  </article>
+  <article class="item" id="feedback">
+    <header class="item-head">
+      <h3>Feedback tube (120 mm, 4 mm) from the bore to the windway: side branch only, then with 30 % of its pressure modulating the jet, then with a lossy entrance (1.65 both ways), then a Tesla-like one (0.3 in, 3.0 out: the same mean loss, rectifying)</h3>
+      <div class="grades"><span class="chip s">S</span><span class="chip x">X</span><span class="gradenote">S model, X strength</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="feedback.wav"></audio>
+      <div class="level" title="86 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:77.0%"></div></div><span class="db">86<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">Catalogue D1 and D3. The tube acts first as a closed side branch: it moves the first mode from 590 to 552 Hz, and in every variant the jet then holds two regimes at once, a multiphonic: 552 Hz under a dominant oscillation at 3064 Hz, with sum and difference tones 552 Hz apart (2512, 3616, 5576, 6128 Hz). Feeding 30 % of the tube&#x27;s pressure to the jet strengthens the 552 Hz voice by about 11 dB. The third and fourth clips separate a Tesla valve&#x27;s two effects: the rectifying entrance sounds the same as the symmetric one of equal mean loss (within 0.2 dB), so the rectification adds nothing at these amplitudes. Test print 1 maps the branch by length: this is the zone where its quarter-wave crosses D5, and the fitted model also holds two regimes on the plain bore at 700 Pa, so the multiphonic is the jet model&#x27;s guess.</p>
+    
+    <p class="meta">feedback.wav &middot; 6.6 s</p>
+  </article>
+  <article class="item" id="lyrebird">
+    <header class="item-head">
+      <h3>Two voices: jet melody with a brass A4 free reed beside it (two filters), then the same reed set into the bore wall (one filter)</h3>
+      <div class="grades"><span class="chip x">X</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="lyrebird.wav"></audio>
+      <div class="level" title="84 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:73.3%"></div></div><span class="db">84<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">The lyrebird&#x27;s lesson tried both ways. Beside the bore, radiating on its own, the self-pitched reed is a true second voice under the fingered melody. Set into the bore wall it fails twice over: its open slot is a leak that damps the bore&#x27;s first mode, and when it sounds it captures the window flow, so the jet, which has no pitch of its own, follows it. Two voices in one tube need a second source that is closed when silent (a beating reed, lips), or its own filter.</p>
+    
+    <p class="meta">lyrebird.wav &middot; 5.6 s</p>
+  </article>
+  <article class="item" id="multiphonic">
+    <header class="item-head">
+      <h3>Reed with cross fingerings (holes 3+6, then 2+4+6 open)</h3>
+      <div class="grades"><span class="chip s">S</span></div>
+    </header>
+    <div class="player">
+      <audio controls preload="none" src="multiphonic.wav"></audio>
+      <div class="level" title="80 dB SPL at 0.4 m"><div class="track"><div class="fill" style="width:66.2%"></div></div><span class="db">80<small> dB SPL</small></span></div>
+    </div>
+    <p class="note">Catalogue C5. Cross fingerings put the bore&#x27;s resonances off the harmonic series, the recipe for a woodwind multiphonic. Here the reed locks instead: both fingerings give a plain harmonic series (364 and 401 Hz) with strong upper partials, an edgy, nasal tone rather than a beating chord. Locking is the commoner outcome (catalogue C1); a multiphonic needs a fingering found by search.</p>
+    
+    <p class="meta">multiphonic.wav &middot; 4.1 s</p>
+  </article></section>
+  <footer>
+    <p>Rendered by <code>python -m synth.gallery</code> in <code>D:\Source\DigitalSynth</code>; the equations are in
+    <code>notes/synth.md</code>, the mechanisms and their grades in <code>notes/mechanism_catalogue.md</code>.</p>
+    <p class="scale-note">Level bars run from 40 to 100 dB SPL.</p>
+  </footer>
+</div>

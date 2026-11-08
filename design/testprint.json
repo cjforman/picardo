@@ -1,0 +1,53 @@
+{
+ "what": "Test print 1: cup mouthpieces and section D (closed side tube). Predictions in synth/out/testprint/predictions.md, made by python -m synth.testprint all.",
+ "joint": {
+  "source": "3DParts/voice_sections/voice_sections.scad and reed_head/reed_head.scad (same socket)",
+  "tenon_od_mm": 16.4,
+  "socket_id_mm": 16.6,
+  "socket_depth_mm": 14.5,
+  "socket_chamfer_mm": 0.5,
+  "tenon_len_mm": 14.0,
+  "bore_d_mm": 13.5,
+  "od_mm": 19.0
+ },
+ "cups": {
+  "small": {
+   "rim_d_mm": 13.0,
+   "cup_depth_mm": 6.0,
+   "cup_vol_cm3": 0.45,
+   "throat_d_mm": 3.6,
+   "throat_mm": 4.0,
+   "backbore_mm": 24.0,
+   "popping_hz": 2398,
+   "outer": "socket like the head / reed_head, rim 5 mm wide with a 2.5 mm round contour, bowl-shaped cup holding cup_vol_cm3 within 10 %, smooth throat (check with a drill bit), backbore a straight cone throat_d to 13.5 mm"
+  },
+  "wide": {
+   "rim_d_mm": 16.0,
+   "cup_depth_mm": 8.0,
+   "cup_vol_cm3": 0.95,
+   "throat_d_mm": 4.4,
+   "throat_mm": 4.0,
+   "backbore_mm": 20.0,
+   "popping_hz": 1979,
+   "outer": "socket like the head / reed_head, rim 5 mm wide with a 2.5 mm round contour, bowl-shaped cup holding cup_vol_cm3 within 10 %, smooth throat (check with a drill bit), backbore a straight cone throat_d to 13.5 mm"
+  }
+ },
+ "section_D": {
+  "base": "section_A of voice_sections.scad (72 mm of bore + 14 mm tenon, socket below)",
+  "port_x_from_labium_mm": 57.0,
+  "port_z_from_section_bottom_mm": 41.0,
+  "neck_d_mm": 4.0,
+  "neck_len_mm": 2.75,
+  "tube_socket_id_mm": 6.1,
+  "tube_socket_depth_mm": 8.0,
+  "tube_bore_mm": 4.0,
+  "tube": "silicone, 4 mm ID x 6 mm OD, 300 mm, pushed into the socket; the player pinches it to set its closed length, or it is cut and plugged at the lengths below",
+  "printed_tubes_mm": [
+   90.0,
+   140.0,
+   200.0
+  ],
+  "printed_tube_note": "closed at the far end, 4 mm bore, 6 mm spigot to the socket; only if no silicone tube",
+  "plug": "a 6 mm x 8 mm plug flush with the socket floor, so section D plugged is section A (control)"
+ }
+}

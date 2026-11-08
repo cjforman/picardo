@@ -1,0 +1,11 @@
+The Inner Light in D major, 3/4, from the whistle player’s ABC on Chiff and Fipple, transcribed from the final scene on the same kind of whistle. Counts are eighth notes, six per bar, grace notes dropped. First half:
+
+bar	notes (counts)	fingering
+1	A5 (3) G5 (1) F#5 (2)	XXO OOO, XXX OOO, XXX XOO
+2	D6 (4) D6 (2)	XXX XXX harder
+3	E6 (4) A6 (2)	XXX XXO, XXO OOO, both harder
+4	F#6 (6)	XXX XOO harder
+5	E6 (4) B6 (2)	XXX XXO, XOO OOO, both harder
+6	A6 (4) G6 (2)	XXO OOO, XXX OOO, both harder
+7	F#6 (4) D6 (2)	XXX XOO, XXX XXX, both harder
+8	B5 (6)	XOO OOO

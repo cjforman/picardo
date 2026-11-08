@@ -1,0 +1,53 @@
+{
+ "name": "v3_straight",
+ "note": "head v3 + voice section + body v3 (printed 2026-10-31); calibrated on the v3 scale (2026-11-01)",
+ "temp_c": 25.0,
+ "bore": {
+  "d_mm": 13.5,
+  "wall_mm": 2.75,
+  "length_mm": 258.5853576660156,
+  "holes": [
+   {
+    "x_mm": 112.01895141601562,
+    "d_mm": 6.0
+   },
+   {
+    "x_mm": 132.86953735351562,
+    "d_mm": 7.0
+   },
+   {
+    "x_mm": 154.24356079101562,
+    "d_mm": 7.5
+   },
+   {
+    "x_mm": 173.76016235351562,
+    "d_mm": 5.0
+   },
+   {
+    "x_mm": 191.39199829101562,
+    "d_mm": 8.5
+   },
+   {
+    "x_mm": 217.30117797851562,
+    "d_mm": 8.0
+   }
+  ],
+  "branch": null,
+  "bulge": null
+ },
+ "head": {
+  "mouth_corr_mm": 25.5,
+  "windway_h_mm": 1.0,
+  "windway_w_mm": 10.5,
+  "windway_len_mm": 26.0,
+  "cutup_mm": 5.5,
+  "labium_offset_mm": 0.1
+ },
+ "fingering": {
+  "open_holes": []
+ },
+ "mic": {
+  "r_window_m": 0.4,
+  "r_foot_m": 0.48
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "params": {
+  "y0_mm": 0.4,
+  "alpha_h": 0.35,
+  "cp_over_u": 0.35,
+  "noise": 0.06,
+  "P": 1000.0,
+  "tilt_db_oct": 0.0
+ },
+ "rms_db": 2.906459080414118,
+ "fs": 48000,
+ "fixed": {
+  "cp_over_u": 0.45,
+  "b_over_h": 0.4,
+  "alpha_v": 0.6,
+  "gain_model": "constant"
+ },
+ "head": "v3",
+ "recordings": {
+  "straight": "D:/OneDrive/work/Org/Forman/3DParts/recorder_set/V3_STRAIGHT_1.wav+D:/OneDrive/work/Org/Forman/3DParts/recorder_set/V3_STRAIGHT_2.wav",
+  "stub": "D:/OneDrive/work/Org/Forman/3DParts/recorder_set/V3_STUB.wav",
+  "bulge": "D:/OneDrive/work/Org/Forman/3DParts/recorder_set/V3_BULGE.wav"
+ },
+ "target": "median H2..H6 of all first-register D5 frames of the Straight recording"
+}

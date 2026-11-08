@@ -1,0 +1,26 @@
+measured straight 1471 frames, f0 590.6  H2..H6 median   -3.4   -7.6  -17.3  -22.6  -27.4  IQR -7..1 -12..-3 -23..-11 -26..-20 -33..-23
+measured stub     872 frames, f0 587.4  H2..H6 median   -2.1  -24.1   -9.2  -25.1  -26.2  IQR -7..4 -29..-17 -12..-6 -29..-21 -30..-22
+measured bulge    790 frames, f0 591.2  H2..H6 median    1.9   -3.4  -13.7  -29.1  -25.3  IQR -7..5 -10..-0 -18..-9 -35..-21 -30..-19
+grid: 384 points x 3 sections = 1152 renders
+best fit on Straight: rms 2.89 dB at {'y0_mm': 0.3, 'alpha_h': 0.35, 'cp_over_u': 0.45, 'gain_model': 'lowpass', 's_lp': 0.3, 'noise': 0.06, 'P': 700.0, 'tilt_db_oct': 0.0}; ensemble 45 of 579
+straight best    -1.4  -13.3  -19.2  -21.3  -27.3
+         meas    -3.4   -7.6  -17.3  -22.6  -27.4
+         diff    +2.0   -5.7   -1.9   +1.2   +0.1
+         ens   -12..3 -15..-3 -24..-13 -31..-18 -30..-20   measured inside: y y y y y
+stub     best    -9.6  -32.7  -26.1  -28.8  -34.9
+         meas    -2.1  -24.1   -9.2  -25.1  -26.2
+         diff    -7.5   -8.6  -17.0   -3.6   -8.7
+         ens   -28..-7 -35..-22 -33..-22 -34..-17 -38..-26   measured inside: n y n y n
+bulge    best    -7.6  -10.9  -22.5  -36.0  -34.3
+         meas     1.9   -3.4  -13.7  -29.1  -25.3
+         diff    -9.5   -7.5   -8.8   -6.8   -9.0
+         ens   -25..-5 -13..-3 -31..-18 -41..-23 -39..-30   measured inside: n y n y n
+ensemble member closest on all three (not a fit, a check of reach): {'y0_mm': 0.3, 'alpha_h': 0.35, 'cp_over_u': 0.45, 'gain_model': 'lowpass', 's_lp': 0.15, 'noise': 0.06, 'P': 1000.0, 'tilt_db_oct': 0.0}
+   straight diff   +6.0   +2.0   -3.3   +2.4   +5.6
+   stub     diff   -6.5   -9.0  -14.1   -4.3   -9.8
+   bulge    diff   -8.6   -7.5   -4.8   -4.0   -8.3
+wrote D:\Source\DigitalSynth\synth\out\validation_D5_v3_lowpass.png
+straight: crescendo mode 2 from 84 Pa (1193 Hz) -> mode 1 from 156 Pa (578 Hz) -> mode 3 from 174 Pa (1794 Hz) -> mode 1 from 261 Pa (581 Hz) -> mode 2 from 1626 Pa (1186 Hz); twelfth nudged, f/f1 at P: {1000.0: 1.0, 1500.0: 2.01, 2200.0: 2.02, 3000.0: 1.01}
+stub: crescendo mode 2 from 84 Pa (1169 Hz) -> mode 1 from 215 Pa (577 Hz) -> mode 2 from 1661 Pa (1161 Hz); twelfth nudged, f/f1 at P: {1000.0: 1.01, 1500.0: 1.98, 2200.0: 1.99, 3000.0: 1.99}
+bulge: crescendo mode 2 from 84 Pa (1181 Hz) -> mode 1 from 159 Pa (577 Hz) -> mode 3 from 177 Pa (1776 Hz) -> mode 1 from 245 Pa (584 Hz); twelfth nudged, f/f1 at P: {1000.0: 1.01, 1500.0: 1.98, 2200.0: 1.99, 3000.0: 2.0}
+wrote D:\Source\DigitalSynth\synth\out\validation_register_v3_lowpass.png

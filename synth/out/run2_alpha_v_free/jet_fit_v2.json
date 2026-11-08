@@ -1,0 +1,21 @@
+{
+ "params": {
+  "y0_mm": 0.25,
+  "alpha_h": 0.2,
+  "alpha_v": 0.6,
+  "noise": 0.06,
+  "P": 470.0,
+  "tilt_db_oct": -3.0
+ },
+ "rms_db": 2.476387372189626,
+ "fs": 48000,
+ "fixed": {
+  "cp_over_u": 0.45,
+  "b_over_h": 0.4,
+  "alpha_v": 0.6,
+  "gain_model": "constant"
+ },
+ "head": "v2",
+ "recordings": "2026-10-30 v2 videos",
+ "target": "median H2..H6 of all first-register D5 frames of the Straight recording"
+}

@@ -1,0 +1,122 @@
+{
+ "ocarina": {
+  "title": "Jet on a Helmholtz cavity: a 20 cm3 ocarina, holes 0 1 2 3 4 2 0",
+  "grade": "S",
+  "note": "Catalogue A6. Pitch set by the total open area over the volume, not by where the holes are. Nearly sinusoidal: no harmonic resonances above.",
+  "file": "ocarina.wav",
+  "seconds": 3.36,
+  "db_spl_at_mic": 95.0
+ },
+ "lips": {
+  "title": "The player's lips on the small cup of test print 1: a call on modes 1 to 4",
+  "grade": "S",
+  "note": "Catalogue A3, the most certain new source: on the small cup of test print 1 the body becomes a cylindrical cornett, and the lip tension picks the mode (1st to 4th here, D fingering). The first sits below its broad peak and bends with the lips; the upper ones slot.",
+  "file": "lips.wav",
+  "seconds": 2.88,
+  "db_spl_at_mic": 96.5
+ },
+ "freereed": {
+  "title": "Free reed in free air: PLA tongue, then brass tongue",
+  "grade": "X / S",
+  "note": "Catalogue A7, self-pitched: each sounds at its own tongue frequency (830, 890 Hz) whatever the breath. The PLA tongue needs about 1.5 kPa to start (its damping is a hundred times brass's); the flutter force that drives both is a phenomenological term.",
+  "file": "freereed.wav",
+  "seconds": 3.0,
+  "db_spl_at_mic": 90.8
+ },
+ "dizi": {
+  "title": "Dizi film: the Straight plain, then with a film over a 6 mm hole 60 mm from the labium",
+  "grade": "S kind, X model",
+  "note": "Catalogue B8. The film is soft until it goes taut, then hard, so it buzzes: a few dB more upper partials here. A slacker, heavier film (a resonance near 400 Hz) acted as a mass-loaded hole and threw the jet off D5 altogether. The film's stiffness law and slack are guesses; a film over a printed ring is a one-evening test.",
+  "file": "dizi.wav",
+  "seconds": 3.68,
+  "db_spl_at_mic": 82.1
+ },
+ "feedback": {
+  "title": "Feedback tube (120 mm, 4 mm) from the bore to the windway: side branch only, then with 30 % of its pressure modulating the jet, then with a lossy entrance (1.65 both ways), then a Tesla-like one (0.3 in, 3.0 out: the same mean loss, rectifying)",
+  "grade": "S model, X strength",
+  "note": "Catalogue D1 and D3. The tube acts first as a closed side branch: it moves the first mode from 590 to 552 Hz, and in every variant the jet then holds two regimes at once, a multiphonic: 552 Hz under a dominant oscillation at 3064 Hz, with sum and difference tones 552 Hz apart (2512, 3616, 5576, 6128 Hz). Feeding 30 % of the tube's pressure to the jet strengthens the 552 Hz voice by about 11 dB. The third and fourth clips separate a Tesla valve's two effects: the rectifying entrance sounds the same as the symmetric one of equal mean loss (within 0.2 dB), so the rectification adds nothing at these amplitudes. Test print 1 maps the branch by length: this is the zone where its quarter-wave crosses D5, and the fitted model also holds two regimes on the plain bore at 700 Pa, so the multiphonic is the jet model's guess.",
+  "file": "feedback.wav",
+  "seconds": 6.56,
+  "db_spl_at_mic": 86.2
+ },
+ "lyrebird": {
+  "title": "Two voices: jet melody with a brass A4 free reed beside it (two filters), then the same reed set into the bore wall (one filter)",
+  "grade": "X",
+  "note": "The lyrebird's lesson tried both ways. Beside the bore, radiating on its own, the self-pitched reed is a true second voice under the fingered melody. Set into the bore wall it fails twice over: its open slot is a leak that damps the bore's first mode, and when it sounds it captures the window flow, so the jet, which has no pitch of its own, follows it. Two voices in one tube need a second source that is closed when silent (a beating reed, lips), or its own filter.",
+  "file": "lyrebird.wav",
+  "seconds": 5.56,
+  "db_spl_at_mic": 84.0
+ },
+ "twinjet": {
+  "title": "Two flues on one window (cut-ups 5.5 and 3 mm), crescendo",
+  "grade": "X",
+  "note": "Catalogue C2. The short-cut-up jet prefers higher modes than the long one; at some pressures both regimes can be sustained at once. Mostly the stronger one wins.",
+  "file": "twinjet.wav",
+  "seconds": 3.5,
+  "db_spl_at_mic": 83.2
+ },
+ "multiphonic": {
+  "title": "Reed with cross fingerings (holes 3+6, then 2+4+6 open)",
+  "grade": "S",
+  "note": "Catalogue C5. Cross fingerings put the bore's resonances off the harmonic series, the recipe for a woodwind multiphonic. Here the reed locks instead: both fingerings give a plain harmonic series (364 and 401 Hz) with strong upper partials, an edgy, nasal tone rather than a beating chord. Locking is the commoner outcome (catalogue C1); a multiphonic needs a fingering found by search.",
+  "file": "multiphonic.wav",
+  "seconds": 4.08,
+  "db_spl_at_mic": 79.7
+ },
+ "sections": {
+  "title": "Jet on the v3 bore: Straight, Stub, Bulge (D5)",
+  "grade": "M",
+  "note": "The validated source on the three measured sections, in that order. The Stub's missing third harmonic is the model's surest prediction; its even harmonics on Stub and Bulge are not trusted (they failed against the recordings).",
+  "file": "sections.wav",
+  "seconds": 4.92,
+  "db_spl_at_mic": 82.2
+ },
+ "scale": {
+  "title": "Jet scale on the v3 Straight",
+  "grade": "M",
+  "note": "D5 to C#6, the six finger holes opened from the foot. Pitch from the calibrated 1D model (13 cents rms on the real scale).",
+  "file": "scale.wav",
+  "seconds": 3.64,
+  "db_spl_at_mic": 79.9
+ },
+ "crescendo": {
+  "title": "Crescendo on D5, 150 to 2500 Pa (Straight)",
+  "grade": "M/S",
+  "note": "Blowing harder brightens the note and flips the register. The model's first register spans a wider pressure range than the real head's.",
+  "file": "crescendo.wav",
+  "seconds": 4.0,
+  "db_spl_at_mic": 86.3
+ },
+ "reed": {
+  "title": "Single reed on the reed head + v3 body (clarinet mode), the seven D fingerings",
+  "grade": "S",
+  "note": "Catalogue A2. D to G speak an octave and more below the whistle (257 to 329 Hz) with odd harmonics only, the clarinet signature. A to C# squeal near the reed's own resonance: with the flute's large holes open the bore's peaks are too weak to hold a reed. A reed body needs smaller holes in its own places (sim/reed.py).",
+  "file": "reed.wav",
+  "seconds": 4.06,
+  "db_spl_at_mic": 69.9
+ },
+ "aeolian": {
+  "title": "Aeolian strand chord (0.8, 1.2, 1.8 mm) in a breath swell; alone (normalised), then at true level beside the jet's D5",
+  "grade": "S tone, X lock-in",
+  "note": "Catalogue A4. Each strand whistles at 0.2 U / D and slides with the breath; tuned to the shedding, they still do not lock (PLA is too heavy and damped in air). At its physical level the chord is barely audible against the whistle: about 20 dB down.",
+  "levels": {
+   "strands_db_spl": 63.16443796672314,
+   "jet_db_spl": 82.10417206973739
+  },
+  "file": "aeolian.wav",
+  "seconds": 6.08,
+  "db_spl_at_mic": 80.1
+ },
+ "noise": {
+  "title": "Noise port (1 mm slit at 30 m/s): alone (normalised), then at its estimated level with the jet",
+  "grade": "S",
+  "note": "Catalogue A8: a breath-noise colour for breathy targets.",
+  "levels": {
+   "hiss_db_spl": 61.18561456310477,
+   "jet_db_spl": 81.85418773948334
+  },
+  "file": "noise.wav",
+  "seconds": 4.08,
+  "db_spl_at_mic": 79.7
+ }
+}

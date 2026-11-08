@@ -1,0 +1,26 @@
+measured straight 1471 frames, f0 590.6  H2..H6 median   -3.4   -7.6  -17.3  -22.6  -27.4  IQR -7..1 -12..-3 -23..-11 -26..-20 -33..-23
+measured stub     872 frames, f0 587.4  H2..H6 median   -2.1  -24.1   -9.2  -25.1  -26.2  IQR -7..4 -29..-17 -12..-6 -29..-21 -30..-22
+measured bulge    790 frames, f0 591.2  H2..H6 median    1.9   -3.4  -13.7  -29.1  -25.3  IQR -7..5 -10..-0 -18..-9 -35..-21 -30..-19
+grid: 375 points x 3 sections = 1125 renders
+best fit on Straight: rms 2.91 dB at {'y0_mm': 0.4, 'alpha_h': 0.35, 'cp_over_u': 0.35, 'noise': 0.06, 'P': 1000.0, 'tilt_db_oct': 0.0}; ensemble 11 of 249
+straight best    -1.8  -10.5  -22.8  -23.4  -28.1
+         meas    -3.4   -7.6  -17.3  -22.6  -27.4
+         diff    +1.5   -2.9   -5.5   -0.9   -0.7
+         ens   -5..1 -16..-9 -23..-13 -30..-18 -30..-25   measured inside: y n y y y
+stub     best    -7.5  -34.1  -32.2  -18.8  -16.6
+         meas    -2.1  -24.1   -9.2  -25.1  -26.2
+         diff    -5.4  -10.1  -23.1   +6.3   +9.6
+         ens   -18..-7 -34..-30 -32..-22 -30..-19 -36..-17   measured inside: n n n y y
+bulge    best    -5.8  -12.7  -26.6  -21.9  -27.0
+         meas     1.9   -3.4  -13.7  -29.1  -25.3
+         diff    -7.7   -9.4  -12.9   +7.2   -1.7
+         ens   -16..-6 -13..-8 -27..-19 -40..-22 -36..-27   measured inside: n n n y n
+ensemble member closest on all three (not a fit, a check of reach): {'y0_mm': 0.4, 'alpha_h': 0.35, 'cp_over_u': 0.55, 'noise': 0.06, 'P': 450.0, 'tilt_db_oct': 0.0}
+   straight diff   +2.6   -3.0   -4.8   +1.5   +2.5
+   stub     diff   -5.6   -9.0  -17.6   -3.3   -8.3
+   bulge    diff   -7.6   -7.7   -8.6   -3.4   -9.0
+wrote D:\Source\DigitalSynth\synth\out\validation_D5_v3.png
+straight: crescendo mode 3 from 93 Pa (1799 Hz) -> mode 2 from 120 Pa (1185 Hz) -> mode 3 from 297 Pa (1797 Hz) -> mode 1 from 438 Pa (584 Hz) -> mode 4 from 604 Pa (2433 Hz) -> mode 1 from 733 Pa (587 Hz); twelfth nudged, f/f1 at P: {1000.0: 1.0, 1500.0: 1.0, 2200.0: 2.0, 3000.0: 2.01}
+stub: crescendo mode 4 from 97 Pa (2466 Hz) -> mode 2 from 108 Pa (1155 Hz) -> mode 4 from 185 Pa (2450 Hz) -> mode 1 from 393 Pa (580 Hz) -> mode 4 from 631 Pa (2447 Hz) -> mode 1 from 817 Pa (586 Hz); twelfth nudged, f/f1 at P: {1000.0: 1.0, 1500.0: 1.01, 2200.0: 1.97, 3000.0: 1.98}
+bulge: crescendo mode 3 from 99 Pa (1787 Hz) -> mode 2 from 118 Pa (1171 Hz) -> mode 3 from 304 Pa (1778 Hz) -> mode 1 from 419 Pa (585 Hz); twelfth nudged, f/f1 at P: {1000.0: 1.0, 1500.0: 1.0, 2200.0: 1.98, 3000.0: 1.99}
+wrote D:\Source\DigitalSynth\synth\out\validation_register_v3.png
