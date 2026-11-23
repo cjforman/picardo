@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DigitalSynth</title>
-<meta name="description" content="A 3D-printed wind instrument whose voices are chosen by the fingers, designed with a physical-model simulator.">
+<title>Picardo</title>
+<meta name="description" content="Picardo: a 3D-printed wind instrument whose voices are chosen by the fingers, designed with a physical-model simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -96,44 +96,79 @@ tr:last-child td{border-bottom:none}
 .card:hover{border-color:var(--accent)}
 .card b{font-family:var(--display)}
 .card span{color:var(--muted); font-size:.92rem}
+.todo{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; max-width:70ch}
+.todo li{display:grid; grid-template-columns:1.4em 1fr; gap:8px}
+.todo li::before{content:""; width:.85em; height:.85em; border:2px solid var(--accent); border-radius:3px; margin-top:.35em}
+.todo b{font-family:var(--display)}
+.split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,260px); gap:24px; align-items:start}
+.split figure img{max-height:520px; object-fit:contain}
+pre{margin:0; padding:12px 14px; background:var(--panel); border:1px solid var(--rule); border-radius:6px;
+  font-family:var(--mono); font-size:.8rem; overflow-x:auto}
+@media (max-width:640px){.split{grid-template-columns:1fr}}
 @media (max-width:520px){.timeline li{grid-template-columns:1fr; gap:2px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav class="site-nav" aria-label="Site"><a class="brand" href="index.html">DigitalSynth</a><a href="index.html" aria-current="page">Home</a><a href="sound-lab.html">Sound Lab</a><a href="validation.html">Validation</a><a href="test-print-1.html">Test print 1</a></nav>
+<nav class="site-nav" aria-label="Site"><a class="brand" href="index.html">Picardo</a><a href="index.html" aria-current="page">Home</a><a href="results.html">Results</a><a href="simulators.html">Simulators</a><a href="sound-lab.html">Sound Lab</a><a href="validation.html">Validation</a><a href="test-print-1.html">Test print 1</a></nav>
 
 <header class="intro">
   <span class="eyebrow">A wind instrument whose voices are chosen by fingers</span>
-  <h1>DigitalSynth</h1>
-  <p>A 3D-printed fipple flute, somewhere between a recorder and an acoustic metamaterial, played with lungs and
-  fingers and nothing else. A jet of breath drives a printed bore; voice sections between the head and the body
-  change the note's timbre, and the finger holes pick its pitch. Digital because the digits do the choosing.</p>
-  <p>The design loop: a physical-model simulator proposes geometry, a tool-changing printer makes it, a phone
-  records it, and the recordings judge the simulator. The project is built with AI, and it sets a human player
-  the challenge of mastering what comes out.</p>
+  <h1>Picardo</h1>
+  <p>A 3D-printed fipple flute that is meant to do what a synthesizer does, with air. A jet of breath drives a
+  printed bore, the finger holes pick the pitch, and swappable voice sections between the head and the body
+  change the timbre. No electronics: lungs, fingers and a clever shape in plastic.</p>
+  <p>The name is for the flute Captain Picard learns in <i>The Inner Light</i>, which was a D whistle like this
+  one. The aim is one instrument with many voices, set by plug-in acoustic parts, and designed backwards: choose
+  a sound, then compute the airway that makes it.</p>
 </header>
-<figure><img src="img/recorder_set.png" alt="Render of the printed recorder set on the bed: body, head and three voice sections joined by snap-off struts" width="800" height="450">
-<figcaption>The v3 set as printed in one job: head, body and three voice sections (Straight, Stub, Bulge), held by struts that snap off.</figcaption></figure>
-<section class="group"><h2>Where it stands</h2>
+<div class="split">
+<section class="group"><h2>How the project works</h2>
+<div class="prose">
+<p>It runs as a loop. A physical model proposes geometry. A tool-changing 3D printer makes it in PLA. A phone
+records it. The recordings then judge the model, and the model is corrected before it proposes anything else.</p>
+<p>Every prediction is written down before the part is printed, so a recording is a test and not another fit.
+Where the model fails, the page says so. The <a href="validation.html">validation</a> page is mostly about a
+disagreement that is still unexplained.</p>
+<p>The project is built by one person working with an AI model, Claude, which writes the models, designs
+the parts and drives the printer. The playing is left to the human.</p>
+</div></section>
+<figure><img src="img/assembly_exploded.png" alt="Exploded view of the instrument: a head with its block, three interchangeable voice sections, a reed mouthpiece, and the six-hole body" width="1000" height="1200">
+<figcaption>The parts: head and block, the three voice sections (Straight, Stub, Bulge), a reed mouthpiece for the same socket, and the six-hole body.</figcaption></figure>
+</div>
+<section class="group"><h2>Progress so far</h2>
 <ol class="timeline">
-  <li><span class="when">Oct 2026</span><span>A baseline recorder in D, designed with a 1D transfer-matrix model of the bore, printed and tuned.</span></li>
-  <li><span class="when">Oct 2026</span><span>Three voice sections between head and body: a plain Straight, a Stub (a side branch tuned to notch the third harmonic) and a Bulge. Recorded on heads v2 and v3.</span></li>
-  <li><span class="when">1 Nov 2026</span><span>A modular time-domain synthesizer of the instrument. It fits the Straight within 3 dB but predicts the Stub's and Bulge's even harmonics with the wrong sign: the open problem.</span></li>
-  <li><span class="when">1 Nov 2026</span><span>The rest of a mechanism catalogue (lips, reeds, free reeds, strands, films, feedback tubes) built as modules and rendered as sound.</span></li>
-  <li><span class="when">2 Nov 2026</span><span>Test print 1: two cup mouthpieces for the lips and a section with a side tube whose length the player pinches. Printed; the fits need rework before recording.</span></li>
+  <li><span class="when">29 Oct 2026</span><span>A baseline six-hole whistle in D, designed with a 1D model of the bore and printed in two pieces. The first head hissed; a second, with a separate block, played.</span></li>
+  <li><span class="when">30 Oct</span><span>Three voice sections printed and recorded. The Stub, a closed side branch, removes the third harmonic as designed; the Bulge brightens the tone. The model was calibrated on the measured scale.</span></li>
+  <li><span class="when">31 Oct</span><span>Version 3: holes repositioned from the calibrated model and a head with a longer window. It plays within about 20 cents as printed, and the low register no longer needs the softest breath.</span></li>
+  <li><span class="when">1 Nov</span><span>A time-domain synthesizer of the instrument. It fits the plain section within 3 dB and predicts the Stub's notch, but gets the even harmonics of the other sections wrong: the open problem.</span></li>
+  <li><span class="when">1 Nov</span><span>A catalogue of other printable sound mechanisms (lips, reeds, free reeds, strands, films, feedback tubes) built as simulator modules and rendered as sound.</span></li>
+  <li><span class="when">2 Nov</span><span>Test print 1: two cup mouthpieces for the lips and a section with a side tube the player pinches. Printed; the fits need rework before recording.</span></li>
+  <li><span class="when">8 Nov</span><span>A tune player: the simulator plays whole melodies on the model of the printed instrument, note by note, and reports which notes will not speak.</span></li>
 </ol></section>
+<section class="group"><h2>Still to do</h2>
+<ul class="todo">
+  <li><span><b>Measure the blowing pressure.</b> A water manometer at the windway turns the model's biggest unknown into data.</span></li>
+  <li><span><b>Finish test print 1.</b> Rework the fits, record the cups and the pinched side tube, and score the predictions.</span></li>
+  <li><span><b>Explain the even harmonics.</b> Find why the model darkens the Stub and Bulge where the recordings brighten them.</span></li>
+  <li><span><b>Check the tune player on the instrument.</b> It says the top two notes will not speak and the Stub plays three notes flat.</span></li>
+  <li><span><b>Design the jumper body.</b> One body with side ports between the finger holes, and small plug-in parts that set the voice.</span></li>
+  <li><span><b>Map the reachable sounds.</b> Sweep every lever in the simulator, then search for geometries that match target voices.</span></li>
+  <li><span><b>Add a second source.</b> Lips on a cup, or a noise port beside the jet, feeding the same pipe.</span></li>
+</ul></section>
 <section class="group"><h2>The design principle</h2>
 <div class="prose"><p>One material and the player's skill first: a clever shape in PLA that a musician has to learn to play.
 Other simple materials (a silicone tube, a metal reed) are allowed where the physics needs them. No electronics.</p></div></section>
 <section class="group"><h2>Pages</h2><div class="cards">
+  <a class="card" href="results.html"><b>Results</b><span>The printed instrument: how well it is in tune, what the voice sections do, and what printing taught.</span></a>
+  <a class="card" href="simulators.html"><b>Simulators</b><span>The bore model, the time-domain synthesizer and the tune player, with sounds to hear.</span></a>
   <a class="card" href="sound-lab.html"><b>Sound Lab</b><span>Every mechanism in the catalogue, computed and graded by how far its physics can be trusted.</span></a>
   <a class="card" href="validation.html"><b>Validation</b><span>The v3 recordings against the model: what it gets right, and the disagreement still unexplained.</span></a>
   <a class="card" href="test-print-1.html"><b>Test print 1</b><span>Cups for the lips and a pinched side tube, with the predictions written before printing.</span></a>
 </div></section>
 
-<footer><p>DigitalSynth: a 3D-printed wind instrument designed with a physical-model simulator. Generated by
-<code>python -m web.build</code> from the repository's own outputs.</p></footer>
+<footer><p>Picardo: a 3D-printed wind instrument designed with a physical-model simulator, by Chris Forman
+with Claude. The pages are generated from the project's own outputs (project name in the code: DigitalSynth).</p></footer>
 </div>
 </body>
 </html>

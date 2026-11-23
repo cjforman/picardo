@@ -1,0 +1,33 @@
+v3_straight.json: P 700 Pa, jet {'y0_m': 0.0003, 'alpha_h': 0.35, 'noise': 0.06, 'cp_over_u': 0.45, 'b_over_h': 0.4, 'alpha_v': 0.6, 'gain_model': 'lowpass', 's_lp': 0.3}
+note  beats reg  target     got  cents     blown  fingering
+F#5    1.00   1   740.0   740.8     +2    700 Pa  XXXXOO
+F#5    1.00   1   740.0   740.8     +2    700 Pa  XXXXOO
+G5     1.00   1   784.0   784.9     +2    700 Pa  XXXOOO
+A5     1.00   1   880.0   877.0     -6    700 Pa  XXOOOO
+A5     1.00   1   880.0   877.0     -6    700 Pa  XXOOOO
+G5     1.00   1   784.0   784.9     +2    700 Pa  XXXOOO
+F#5    1.00   1   740.0   740.8     +2    700 Pa  XXXXOO
+E5     1.00   1   659.3   661.5     +6    700 Pa  XXXXXO
+D5     1.00   1   587.3   589.4     +6    700 Pa  XXXXXX
+D5     1.00   1   587.3   589.4     +6    700 Pa  XXXXXX
+E5     1.00   1   659.3   661.5     +6    700 Pa  XXXXXO
+F#5    1.00   1   740.0   740.8     +2    700 Pa  XXXXOO
+F#5    1.50   1   740.0   740.8     +2    700 Pa  XXXXOO
+E5     0.50   1   659.3   661.5     +6    700 Pa  XXXXXO
+E5     2.00   1   659.3   661.5     +6    700 Pa  XXXXXO
+F#5    1.00   1   740.0   740.8     +2    700 Pa  XXXXOO
+F#5    1.00   1   740.0   740.8     +2    700 Pa  XXXXOO
+G5     1.00   1   784.0   784.9     +2    700 Pa  XXXOOO
+A5     1.00   1   880.0   877.0     -6    700 Pa  XXOOOO
+A5     1.00   1   880.0   877.0     -6    700 Pa  XXOOOO
+G5     1.00   1   784.0   784.9     +2    700 Pa  XXXOOO
+F#5    1.00   1   740.0   740.8     +2    700 Pa  XXXXOO
+E5     1.00   1   659.3   661.5     +6    700 Pa  XXXXXO
+D5     1.00   1   587.3   589.4     +6    700 Pa  XXXXXX
+D5     1.00   1   587.3   589.4     +6    700 Pa  XXXXXX
+E5     1.00   1   659.3   661.5     +6    700 Pa  XXXXXO
+F#5    1.00   1   740.0   740.8     +2    700 Pa  XXXXOO
+E5     1.50   1   659.3   661.5     +6    700 Pa  XXXXXO
+D5     0.50   1   587.3   590.7    +10    700 Pa  XXXXXX
+D5     2.00   1   587.3   589.4     +6    700 Pa  XXXXXX
+wrote tunes/out/ode_to_joy_v3_straight.wav: 16.9 s
