@@ -546,3 +546,14 @@ D:\Source\DigitalSynth\
   cjforman); Pages needs one, public or a paid plan. Test print 1 was
   printed on 2026-11-02; the fits need rework (parts session) before the
   recordings. 25 tests pass; nothing committed or pushed.
+- 2026-11-23: the site became the Picardo site, for
+  cjforman.github.io/Picardo. `web/build.py` now writes a home page
+  (concept, progress, a seven-item to-do list), `results.html` and
+  `simulators.html` beside the Sound Lab, validation and test print 1
+  pages (2.4 MB). Decision: publish from a site-only repository so this
+  one stays private: `docs/` is split to a local `gh-pages` branch with
+  `git subtree` and pushed to `cjforman/Picardo` (`web/publish.md`).
+  Renderings of film and TV tunes stay off the public site; the demo tune
+  is Beethoven. Committed 1b36d6b; not pushed: the GitHub repository does
+  not exist yet and has to be created by the owner (no gh CLI, browser
+  pane not signed in).
