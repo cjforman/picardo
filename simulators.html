@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulators: Picardo</title>
+<meta name="description" content="The Picardo&#x27;s simulators: a transfer-matrix bore model, a modular time-domain synthesizer and a tune player.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  /* layout: one reading column of specimen rows, findings first, a dB scale on every row */
+  --bg:#f3f5f4; --panel:#ffffff; --ink:#18232a; --muted:#56656d; --rule:#d5dcdc;
+  --accent:#2f6f73; --brass:#a8742a; --m:#2e7d4f; --s:#2f5f9e; --x:#b0661b; --track:#e3e8e8;
+  --display:"Familjen Grotesk",system-ui,sans-serif; --body:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11181c; --panel:#18222a; --ink:#e4ecee; --muted:#9aaab2; --rule:#2a3740;
+  --accent:#6fb6b8; --brass:#d9a556; --m:#5fbf86; --s:#7aa6e6; --x:#e59a52; --track:#25323b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11181c; --panel:#18222a; --ink:#e4ecee; --muted:#9aaab2; --rule:#2a3740;
+  --accent:#6fb6b8; --brass:#d9a556; --m:#5fbf86; --s:#7aa6e6; --x:#e59a52; --track:#25323b; color-scheme:dark}
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.55}
+.wrap{max-width:860px; margin:0 auto; padding-block:32px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex; flex-direction:column; gap:40px}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; margin:0}
+h1{font-size:2.3rem; letter-spacing:-0.01em; line-height:1.1}
+h2{font-size:1.35rem}
+h3{font-size:1.06rem; line-height:1.3}
+.intro{display:flex; flex-direction:column; gap:12px; max-width:65ch}
+.intro p{margin:0; color:var(--muted)}
+.eyebrow{font-family:var(--mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+.legend{display:flex; flex-wrap:wrap; gap:14px; font-size:.9rem; color:var(--muted)}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.chip{display:inline-grid; place-items:center; width:1.6em; height:1.6em; border-radius:4px; font-family:var(--mono);
+  font-size:.78rem; font-weight:700; color:var(--panel)}
+.chip.m{background:var(--m)} .chip.s{background:var(--s)} .chip.x{background:var(--x)}
+.gradenote{font-family:var(--mono); font-size:.72rem; color:var(--muted); margin-left:6px}
+.findings{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px 22px;
+  border-top:2px solid var(--ink); padding-top:18px}
+.finding{min-width:0}
+.finding b{font-family:var(--display); display:block; margin-bottom:2px}
+.finding p{margin:0; font-size:.93rem; color:var(--muted)}
+section.group{display:flex; flex-direction:column; gap:14px}
+.group > p{margin:0; color:var(--muted)}
+.item{background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:16px 18px;
+  display:flex; flex-direction:column; gap:10px; min-width:0}
+.item-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
+.item-head h3{min-width:0}
+.grades{display:flex; align-items:center; gap:4px; flex-shrink:0}
+.player{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px}
+audio{width:min(100%,360px); height:36px}
+.level{display:flex; align-items:center; gap:8px; flex:1 1 180px; min-width:0}
+.track{flex:1; height:6px; background:var(--track); border-radius:3px; overflow:hidden; position:relative}
+.fill{height:100%; background:var(--brass)}
+.db{font-family:var(--mono); font-size:.85rem; font-variant-numeric:tabular-nums; white-space:nowrap}
+.db small{color:var(--muted); font-size:.72rem}
+.note{margin:0; max-width:70ch}
+.levels{margin:0; font-family:var(--mono); font-size:.78rem; color:var(--accent)}
+.meta{margin:0; font-family:var(--mono); font-size:.72rem; color:var(--muted)}
+.scale-note{font-family:var(--mono); font-size:.75rem; color:var(--muted); margin:0}
+footer{color:var(--muted); font-size:.85rem; border-top:1px solid var(--rule); padding-top:14px}
+footer p{margin:0 0 6px}
+audio:focus-visible,a:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+.site-nav{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; border-bottom:1px solid var(--rule);
+  padding-bottom:12px}
+.site-nav .brand{font-family:var(--display); font-weight:700; font-size:1.05rem; color:var(--ink);
+  text-decoration:none; margin-right:auto}
+.site-nav a{color:var(--muted); text-decoration:none; font-family:var(--display); font-size:.95rem}
+.site-nav a[aria-current="page"]{color:var(--accent); text-decoration:underline; text-underline-offset:4px}
+.site-nav a:hover{color:var(--ink)}
+a{color:var(--accent)}
+figure{margin:0; display:flex; flex-direction:column; gap:8px}
+figure img{width:100%; height:auto; border-radius:6px; border:1px solid var(--rule); background:#fff}
+figcaption{font-size:.88rem; color:var(--muted)}
+.prose{display:flex; flex-direction:column; gap:12px; max-width:70ch}
+.prose p, .prose ul{margin:0}
+.prose li{margin-bottom:4px}
+.table-wrap{overflow-x:auto; border:1px solid var(--rule); border-radius:6px; background:var(--panel)}
+table{border-collapse:collapse; width:100%; font-size:.9rem}
+th,td{padding:7px 10px; text-align:left; border-bottom:1px solid var(--rule); white-space:nowrap}
+th{font-family:var(--display); font-weight:600; background:var(--track)}
+td.num, th.num{text-align:right; font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:.84rem}
+tr:last-child td{border-bottom:none}
+.status{display:inline-block; font-family:var(--mono); font-size:.75rem; padding:2px 8px; border-radius:4px;
+  background:var(--track); color:var(--ink)}
+.timeline{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px}
+.timeline li{display:grid; grid-template-columns:7.5em 1fr; gap:12px}
+.timeline .when{font-family:var(--mono); font-size:.8rem; color:var(--muted); padding-top:3px}
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+.card{background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:14px 16px;
+  display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--ink)}
+.card:hover{border-color:var(--accent)}
+.card b{font-family:var(--display)}
+.card span{color:var(--muted); font-size:.92rem}
+.todo{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; max-width:70ch}
+.todo li{display:grid; grid-template-columns:1.4em 1fr; gap:8px}
+.todo li::before{content:""; width:.85em; height:.85em; border:2px solid var(--accent); border-radius:3px; margin-top:.35em}
+.todo b{font-family:var(--display)}
+.split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,260px); gap:24px; align-items:start}
+.split figure img{max-height:520px; object-fit:contain}
+pre{margin:0; padding:12px 14px; background:var(--panel); border:1px solid var(--rule); border-radius:6px;
+  font-family:var(--mono); font-size:.8rem; overflow-x:auto}
+@media (max-width:640px){.split{grid-template-columns:1fr}}
+@media (max-width:520px){.timeline li{grid-template-columns:1fr; gap:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site-nav" aria-label="Site"><a class="brand" href="index.html">Picardo</a><a href="index.html">Home</a><a href="results.html">Results</a><a href="simulators.html" aria-current="page">Simulators</a><a href="sound-lab.html">Sound Lab</a><a href="validation.html">Validation</a><a href="test-print-1.html">Test print 1</a></nav>
+
+<header class="intro">
+  <span class="eyebrow">Three models, each checked against the one before</span>
+  <h1>Simulators</h1>
+  <p>The instrument is designed in software before it is printed. Three programs do the work, from a fast model
+  of the pipe to a synthesizer that plays tunes on a geometry that may not exist yet. All are plain Python.</p>
+</header>
+<section class="group"><h2>1. The bore model: where the notes are</h2>
+<div class="prose"><p>A one-dimensional transfer-matrix model of the air column. The bore is a chain of short lossy
+cylinders; each tone hole, side branch or widening is a small matrix in the chain; the open ends radiate. The
+product gives the input impedance at the window, and the notes are where the pipe and the mouth resonate
+together.</p>
+<ul>
+<li>It runs in milliseconds, so it can search: it placed the six finger holes for a D major scale.</li>
+<li>It was calibrated on the first recorded scale. Version 3, designed from it, played within 17 cents rms of the prediction as printed (13 after refitting the mouth correction).</li>
+<li>It designed the Stub: a closed branch a quarter wavelength long at the harmonic to be removed.</li>
+<li>Its limit: it knows which notes a pipe offers, not how loud each harmonic will be.</li>
+</ul></div></section>
+<section class="group"><h2>2. The synthesizer: what it sounds like</h2>
+<div class="prose"><p>A time-domain physical model that turns geometry and blowing pressure into sound. The pipe
+comes from the bore model, as a reflection function. The source is the standard jet-drive model of a flue: the
+jet crosses the window, the sound in the pipe deflects it, and the deflected jet drives the pipe.</p>
+<p>It is modular. Each part (jet, reed, lips, cavity, branch, feedback tube) is a small element that answers one
+question each sample: what pressure for what flow. Linear parts combine like circuit elements, so any network
+of them reduces to one line, and the nonlinear source solves one equation against it. New mechanisms plug in
+without rewriting the rest.</p>
+<p>The same note, D5, on the three voice sections:</p></div>
+<article class="item"><div class="player"><audio controls preload="none" src="audio/model_D5_straight.mp3"></audio></div><p class="note">Straight: the model's D5 at the fitted blowing pressure.</p></article><article class="item"><div class="player"><audio controls preload="none" src="audio/model_D5_stub.mp3"></audio></div><p class="note">Stub: the model's D5 at the fitted blowing pressure.</p></article><article class="item"><div class="player"><audio controls preload="none" src="audio/model_D5_bulge.mp3"></audio></div><p class="note">Bulge: the model's D5 at the fitted blowing pressure.</p></article>
+<div class="prose"><p>Trust it for pitch, registers and where a notch falls. Do not yet trust its tone colour
+on a modified bore: see <a href="validation.html">validation</a>. The other sources it can drive are in the
+<a href="sound-lab.html">Sound Lab</a>.</p></div></section>
+<section class="group"><h2>3. The tune player: can the instrument play it</h2>
+<div class="prose"><p>The tune player gives the synthesizer a score. Each note is fingered as on the real whistle
+and blown at a pressure for its register, raised step by step until the note speaks. The pitch of every rendered
+note is measured, so a note that falls to the wrong register is reported and not hidden.</p>
+<p>The opening of Beethoven's Ode to Joy on the model of the printed version 3, with each voice section:</p></div>
+<article class="item"><div class="player"><audio controls preload="none" src="audio/ode_straight.mp3"></audio></div><p class="note">Straight section: 30 notes, all in the intended register, worst pitch error 10 cents.</p></article><article class="item"><div class="player"><audio controls preload="none" src="audio/ode_stub.mp3"></audio></div><p class="note">Stub section: 30 notes, all in the intended register, worst pitch error 38 cents.</p></article><article class="item"><div class="player"><audio controls preload="none" src="audio/ode_bulge.mp3"></audio></div><p class="note">Bulge section: 30 notes, all in the intended register, worst pitch error 22 cents.</p></article>
+<div class="prose"><p>What it has predicted so far, still to be checked on the instrument:</p><ul>
+<li>The second octave needs about three times the blowing pressure of the first, as on any whistle.</li>
+<li>The top two notes of the range, C sharp 7 and D7, will not speak at any pressure tried.</li>
+<li>With the Stub fitted, three notes near the top of the first octave play 60 to 90 cents flat.</li>
+<li>The Stub cannot hold the A in the second octave. Its notch is tuned to exactly that frequency.</li>
+</ul></div></section>
+<section class="group"><h2>Running them</h2>
+<div class="prose"><p>From the project folder, with numpy and matplotlib installed:</p></div>
+<pre>python sim/bore1d.py design --mouth-corr 27        # place the holes
+python -m synth render synth/instruments/v3_straight.json --pressure 700 --out d5.wav
+python -m synth.validate --head v3                  # fit on Straight, predict Stub and Bulge
+python -m tunes.play tunes/ode_to_joy.json synth/instruments/v3_stub.json ode.wav</pre>
+<div class="prose"><p>The source is not public yet. An in-browser version of the bore model, where a fingering
+shows its pitch, is on the list.</p></div></section>
+
+<footer><p>Picardo: a 3D-printed wind instrument designed with a physical-model simulator, by Chris Forman
+with Claude. The pages are generated from the project's own outputs (project name in the code: DigitalSynth).</p></footer>
+</div>
+</body>
+</html>
