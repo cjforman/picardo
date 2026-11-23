@@ -77,6 +77,7 @@ tr:last-child td{border-bottom:none}
 .card:hover{border-color:var(--accent)}
 .card b{font-family:var(--display)}
 .card span{color:var(--muted); font-size:.92rem}
+.intro p.lead{color:var(--ink); font-size:1.12rem}
 .todo{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; max-width:70ch}
 .todo li{display:grid; grid-template-columns:1.4em 1fr; gap:8px}
 .todo li::before{content:""; width:.85em; height:.85em; border:2px solid var(--accent); border-radius:3px; margin-top:.35em}
@@ -141,7 +142,10 @@ def home():
 <header class="intro">
   <span class="eyebrow">A wind instrument whose voices are chosen by fingers</span>
   <h1>Picardo</h1>
-  <p>A 3D-printed fipple flute that is meant to do what a synthesizer does, with air. A jet of breath drives a
+  <p class="lead">The Picardo is my attempt at a broader class of musical instrument called a Digital Synthesizer,
+  in which we use human digits to emulate sounds rather than electronics. This is AI setting a challenge for
+  humans: to play the Picardo to its full extent.</p>
+  <p>It is a 3D-printed fipple flute that is meant to do what a synthesizer does, with air. A jet of breath drives a
   printed bore, the finger holes pick the pitch, and swappable voice sections between the head and the body
   change the timbre. No electronics: lungs, fingers and a clever shape in plastic.</p>
   <p>The name is for the flute Captain Picard learns in <i>The Inner Light</i>, which was a D whistle like this
