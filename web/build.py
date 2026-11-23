@@ -1,5 +1,5 @@
 """web/build.py: the Picardo website (the DigitalSynth project's pages), a
-static site written to docs/ and published as cjforman.github.io/Picardo
+static site written to docs/ and published as cjforman.github.io/picardo
 from a site-only repository (see web/publish.md).
 
     python -m web.build          tmviz env; MP3s made with ffmpeg from the SymbolicTM env

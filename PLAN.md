@@ -557,3 +557,8 @@ D:\Source\DigitalSynth\
   is Beethoven. Committed 1b36d6b; not pushed: the GitHub repository does
   not exist yet and has to be created by the owner (no gh CLI, browser
   pane not signed in).
+- 2026-11-23 (later): published. The owner created `cjforman/picardo`
+  (lower case); the `gh-pages` branch (0f70b34) was pushed and GitHub
+  Pages enabled itself. Live at https://cjforman.github.io/picardo/ ; the
+  address is case-sensitive, so /Picardo/ is a 404 unless the repository
+  is renamed.
