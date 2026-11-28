@@ -4,7 +4,7 @@
     {
       "name": "site",
       "runtimeExecutable": "C:\\Users\\User\\.conda\\envs\\tmviz\\python.exe",
-      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "D:\\Source\\DigitalSynth\\docs"],
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "D:\\Source\\Picardo\\docs"],
       "port": 8765
     }
   ]

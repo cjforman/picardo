@@ -562,3 +562,17 @@ D:\Source\DigitalSynth\
   Pages enabled itself. Live at https://cjforman.github.io/picardo/ ; the
   address is case-sensitive, so /Picardo/ is a 404 unless the repository
   is renamed.
+- 2026-11-28: the project became Picardo with two homes (owner decision):
+  the repository `D:\Source\Picardo` (a clone of DigitalSynth at ca16f12,
+  origin `cjforman/picardo`, only `gh-pages` pushed) and the data folder
+  `D:\OneDrive\work\Org\Forman\projects\Active\Picardo\`. The 11 videos,
+  their WAVs, 8 analysis figures and `model_tunes/` (38 files, 2.87 GB)
+  were moved out of `3DParts\recorder_set\` into the data folder and
+  verified against a manifest; the 60 rendered WAVs that git ignores were
+  copied from the old checkout into the data folder (`renders/`) and into
+  this checkout. Paths updated (`synth/measure.py`, the v3 jet fits,
+  `web/publish.md`, `.claude/launch.json`, CLAUDE.md, README); the site
+  rebuilds identically and the synth tests pass from here. The parts
+  folder now holds only print-job files for this project. A hobby
+  project, not peer-reviewed work. The old `D:\Source\DigitalSynth`
+  checkout is redundant and was left untouched.

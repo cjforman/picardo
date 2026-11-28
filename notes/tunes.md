@@ -129,7 +129,7 @@ the Straight (or the Bulge) is the section for it, and the real test is
 whether the printed instrument's C#7 and D7 speak at all.
 
 Copies for listening on the phone: OneDrive
-`3DParts/recorder_set/model_tunes/` (the five WAVs and the Straight
+the project data folder, `model_tunes/` (the five WAVs and the Straight
 spectrogram).
 
 ## TNG theme after the YouTube recorder video (2026-11-18)
@@ -246,7 +246,7 @@ intro, fanfare, themes -1; bridge -5; middle -2; build-up -5; ending +2,
 which puts everything on A. Scripts `tunes/fit_tng_video.py` and `tunes/tab_tng_video.py`
 (fit_tng_video.py scores every transposition per section); score for the
 synth in `tunes/tng_video.json`. Sheet copied to OneDrive
-`3DParts/recorder_set/model_tunes/tng_recorder_video_tab.md`.
+the project data folder, `model_tunes/tng_recorder_video_tab.md`.
 
 Rendered on the v3 Straight model (`tunes/out/tng_video_v3_straight.wav`,
 94 s, copy in the OneDrive folder): all 140 notes land in the intended

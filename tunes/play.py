@@ -8,7 +8,7 @@ register seeded from the bore's passive resonances: first register below D6,
 second from D6 up (D6 itself vents the top hole, as players do), at the fit's
 blowing pressure times a register factor.  The pitch of every rendered note is
 measured and listed, so a note that landed in the wrong regime is visible.
-Run from D:/Source/DigitalSynth with the tmviz env on PATH.
+Run from D:/Source/Picardo with the tmviz env on PATH.
 """
 import argparse
 import json

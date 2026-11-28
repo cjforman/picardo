@@ -1,5 +1,5 @@
 """measure.py: harmonic levels of the long D5 on the three voice sections, from
-the 2026-10-30 recordings (`3DParts/recorder_set/*.wav`), the same way the
+the 2026-10-30 recordings (the project data folder, `recordings/*.wav`), the same way the
 synth's output is measured (analysis/spectrum.py: mean magnitude spectrum of
 0.1 s Hann frames, harmonic peaks re the fundamental).
 
@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "analysis"))
 from spectrum import average_spectrum, harmonics_db, hps_f0, read_wav  # noqa: E402
 
-RECORDINGS = r"D:\OneDrive\work\Org\Forman\3DParts\recorder_set"
+RECORDINGS = r"D:\OneDrive\work\Org\Forman\projects\Active\Picardo\recordings"
 
 LONG_D = {
     "straight": ("Head_straight_holes.wav", [(62.0, 72.7), (131.3, 138.4)]),

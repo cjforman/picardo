@@ -20,9 +20,9 @@
  },
  "head": "v3",
  "recordings": {
-  "straight": "D:/OneDrive/work/Org/Forman/3DParts/recorder_set/V3_STRAIGHT_1.wav+D:/OneDrive/work/Org/Forman/3DParts/recorder_set/V3_STRAIGHT_2.wav",
-  "stub": "D:/OneDrive/work/Org/Forman/3DParts/recorder_set/V3_STUB.wav",
-  "bulge": "D:/OneDrive/work/Org/Forman/3DParts/recorder_set/V3_BULGE.wav"
+  "straight": "D:/OneDrive/work/Org/Forman/projects/Active/Picardo/recordings/V3_STRAIGHT_1.wav+D:/OneDrive/work/Org/Forman/projects/Active/Picardo/recordings/V3_STRAIGHT_2.wav",
+  "stub": "D:/OneDrive/work/Org/Forman/projects/Active/Picardo/recordings/V3_STUB.wav",
+  "bulge": "D:/OneDrive/work/Org/Forman/projects/Active/Picardo/recordings/V3_BULGE.wav"
  },
  "target": "median H2..H6 of all first-register D5 frames of the Straight recording"
 }
