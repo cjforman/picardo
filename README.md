@@ -14,10 +14,12 @@ bottom records what has been reviewed.
 
 - Code is here (`D:\Source\Picardo`). Data (recordings, videos, rendered
   audio) is in `D:\OneDrive\work\Org\Forman\projects\Active\Picardo\`:
-  `recordings/`, `model_tunes/`, `renders/`. Printed parts, and nothing
-  else, live in the parts folder,
-  `D:\OneDrive\work\Org\Forman\3DParts\<name>\`, one folder per job, and
-  are made with Edwin (`D:\Source\Edwin`) through the `/part` skill.
+  `recordings/`, `model_tunes/`, `renders/`, `timelapses/`. Printed parts,
+  and nothing else, live in the parts folder,
+  `D:\OneDrive\work\Org\Forman\3DParts\picardo\<name>\`, one folder per job,
+  and are made with Edwin (`D:\Source\Edwin`) through the `/part` skill.
+  `notes/moves_2026-11-28.md` records the reorganisation and what still
+  has to be fixed after it.
 - `sim/` holds the acoustic models (1D transfer matrix first),
   `analysis/` the recording analysis, `design/` the numbers the models emit
   for the OpenSCAD files, `notes/` the measurement logs.

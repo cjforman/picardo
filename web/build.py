@@ -32,7 +32,7 @@ from synth import gallery_page  # noqa: E402
 
 DOCS = os.path.join(ROOT, "docs")
 OUT = os.path.join(ROOT, "synth", "out")
-PARTS = r"D:\OneDrive\work\Org\Forman\3DParts"
+PARTS = r"D:\OneDrive\work\Org\Forman\3DParts\picardo"
 FFMPEG = os.environ.get("FFMPEG", r"C:\Users\User\.conda\envs\SymbolicTM\Library\bin\ffmpeg.exe")
 
 IMAGES = {
